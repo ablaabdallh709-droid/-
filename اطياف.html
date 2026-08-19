@@ -1,0 +1,1686 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>أطياف | ATYAF — تجربة أزياء وثقافة تفاعلية فاخرة</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Reem+Kufi:wght@400..700&family=Markazi+Text:wght@400..700&family=Tajawal:wght@300;400;500;700;900&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ivory: #F6F1E8; --sand: #E7D9BE; --espresso: #382B20; --ink: #241B14;
+    --gold: #B4894F; --gold-soft: #D8BD8D; --rose: #C99C93; --olive: #7C7B4C;
+    --line: rgba(56,43,32,.12); --shadow: 0 20px 60px rgba(56,43,32,.1);
+  }
+  body.golden-mode {
+    --ivory: #120E0A; --sand: #1F1812; --espresso: #D4AF37; --ink: #F6F1E8;
+    --gold: #FFD700; --gold-soft: #FFF8DC; --rose: #B4894F; --olive: #D4AF37;
+    --line: rgba(255, 215, 0, 0.15); --shadow: 0 20px 60px rgba(255, 215, 0, 0.1);
+  }
+  * { box-sizing: border-box; cursor: none; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0; background: var(--ivory); color: var(--ink);
+    font-family: 'Tajawal', sans-serif; overflow-x: hidden;
+    transition: background 0.8s ease, color 0.8s ease;
+  }
+  ::selection { background: var(--gold); color: var(--ink); }
+  h1, h2, h3, .display { font-family: 'Reem Kufi', sans-serif; font-weight: 700; letter-spacing: 0.5px; }
+  .serif { font-family: 'Markazi Text', serif; }
+  .latin { font-family: 'Cormorant Garamond', serif; }
+  a { color: inherit; text-decoration: none; }
+  .wrap { max-width: 1200px; margin: 0 auto; padding: 0 32px; }
+
+  /* ---------- PRELOADER ---------- */
+  #preloader {
+    position: fixed; inset: 0; background: var(--espresso); z-index: 99999;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    transition: opacity 0.8s ease, visibility 0.8s;
+  }
+  #preloader.hidden { opacity: 0; visibility: hidden; pointer-events: none; }
+  .loader-text { font-family: 'Reem Kufi'; font-size: 32px; color: var(--gold); margin-bottom: 20px; animation: pulse 1.5s infinite; }
+  .loader-line { width: 100px; height: 2px; background: rgba(255,255,255,0.1); position: relative; overflow: hidden; }
+  .loader-line::after {
+    content: ''; position: absolute; top: 0; left: -100%; width: 100%; height: 100%;
+    background: var(--gold); animation: loadLine 1.5s infinite ease-in-out;
+  }
+  @keyframes loadLine { 0% { left: -100%; } 100% { left: 100%; } }
+  @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.5; } }
+
+  /* ---------- CUSTOM CURSOR ---------- */
+  .cursor-dot {
+    position: fixed; top: 0; left: 0; width: 8px; height: 8px;
+    background: var(--gold); border-radius: 50%; pointer-events: none;
+    z-index: 9999; transform: translate(-50%, -50%);
+  }
+  body.golden-mode .cursor-dot { box-shadow: 0 0 15px var(--gold); width: 10px; height: 10px; }
+  .cursor-ring {
+    position: fixed; top: 0; left: 0; width: 40px; height: 40px;
+    border: 1.5px solid var(--gold); border-radius: 50%; pointer-events: none;
+    z-index: 9998; transform: translate(-50%, -50%); transition: transform 0.15s ease-out, width 0.3s, height 0.3s;
+  }
+  body.golden-mode .cursor-ring { box-shadow: 0 0 10px var(--gold); }
+  .cursor-ring.hover { width: 60px; height: 60px; border-color: var(--rose); background: rgba(201,156,147,0.1); }
+  .thread-trail {
+    position: fixed; width: 4px; height: 4px; background: var(--gold-soft);
+    border-radius: 50%; pointer-events: none; z-index: 9997; opacity: 0;
+  }
+
+  /* ---------- BUTTONS ---------- */
+  .btn-magnetic {
+    position: relative; padding: 16px 36px; border-radius: 50px;
+    border: 1.5px solid var(--ink); background: transparent;
+    font-size: 15px; font-weight: 700; overflow: hidden;
+    transition: transform 0.3s ease, color 0.4s ease;
+    display: inline-flex; align-items: center; gap: 10px; z-index: 1;
+  }
+  .btn-magnetic::before {
+    content: ''; position: absolute; top: 50%; left: 50%;
+    width: 0; height: 0; background: var(--gold); border-radius: 50%;
+    transform: translate(-50%, -50%); transition: width 0.6s, height 0.6s; z-index: -1;
+  }
+  .btn-magnetic:hover::before { width: 400px; height: 400px; }
+  .btn-magnetic:hover { color: var(--ivory); border-color: var(--gold); }
+  .btn-solid { background: var(--ink); color: var(--ivory); border-color: var(--ink); }
+  .btn-solid::before { background: var(--gold); }
+  .btn-solid:hover { color: var(--ink); }
+  
+  .ripple {
+    position: absolute; border-radius: 50%; background: rgba(255,255,255,0.4);
+    transform: scale(0); animation: rippleAnim 0.6s linear; pointer-events: none;
+  }
+  @keyframes rippleAnim { to { transform: scale(4); opacity: 0; } }
+
+  /* ---------- NAV ---------- */
+  #navbar {
+    position: fixed; top: 0; right: 0; left: 0; z-index: 500;
+    background: rgba(246,241,232,0); transition: background 0.5s, box-shadow 0.5s, padding 0.3s; padding: 24px 0;
+  }
+  #navbar.scrolled {
+    background: rgba(246,241,232,0.95); backdrop-filter: blur(12px);
+    box-shadow: 0 4px 30px rgba(56,43,32,0.08); padding: 14px 0;
+  }
+  body.golden-mode #navbar.scrolled { background: rgba(18, 14, 10, 0.95); }
+  .nav-inner { display: flex; align-items: center; justify-content: space-between; }
+  .brand { display: flex; align-items: center; gap: 12px; font-size: 26px; }
+  .brand small { display: block; font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 12px; letter-spacing: 4px; color: var(--gold); font-weight: 600; text-align: center; }
+  .nav-links { display: flex; gap: 28px; list-style: none; margin: 0; padding: 0; font-size: 15px; font-weight: 500; }
+  .nav-links a { position: relative; padding-bottom: 6px; opacity: 0.85; transition: opacity 0.3s; }
+  .nav-links a::after { content: ''; position: absolute; right: 0; bottom: 0; width: 0; height: 2px; background: var(--gold); transition: width 0.4s; }
+  .nav-links a:hover { opacity: 1; }
+  .nav-links a:hover::after { width: 100%; }
+  .nav-toggle { display: none; flex-direction: column; gap: 6px; background: none; border: none; padding: 10px; cursor: pointer; }
+  .nav-toggle span { width: 26px; height: 2px; background: var(--ink); }
+
+  /* ---------- HERO ---------- */
+  #hero {
+    min-height: 100vh; display: flex; align-items: center; justify-content: center;
+    position: relative; padding: 140px 0 80px;
+    background: radial-gradient(ellipse at 15% 20%, rgba(201,156,147,0.2), transparent 50%),
+                radial-gradient(ellipse at 85% 80%, rgba(180,137,79,0.15), transparent 50%), var(--ivory);
+    overflow: hidden;
+  }
+  .hero-grid { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 60px; position: relative; z-index: 2; }
+  .eyebrow { font-family: 'Cormorant Garamond', serif; font-style: italic; letter-spacing: 4px; color: var(--gold); font-size: 16px; margin-bottom: 16px; display: block; }
+  .hero-title { font-size: clamp(38px, 5.5vw, 64px); line-height: 1.2; margin: 0 0 24px; }
+  .hero-title .accent { color: var(--gold); font-style: normal; position: relative; display: inline-block; }
+  .hero-title .accent::after { content: ''; position: absolute; bottom: 5px; left: 0; width: 100%; height: 8px; background: rgba(180,137,79,0.2); z-index: -1; }
+  .hero-sub { font-family: 'Markazi Text', serif; font-size: 24px; line-height: 1.7; color: #4b3b2c; max-width: 500px; margin-bottom: 40px; }
+  body.golden-mode .hero-sub { color: #D8BD8D; }
+  .btn-row { display: flex; gap: 20px; flex-wrap: wrap; }
+  
+  .hero-figure-wrap { position: relative; display: flex; justify-content: center; align-items: center; height: 650px; }
+  #croquis { width: 100%; max-width: 450px; overflow: visible; filter: drop-shadow(0 20px 40px rgba(56,43,32,0.15)); }
+  .croquis-line { fill: none; stroke: var(--ink); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .croquis-fill { fill: var(--rose); opacity: 0.8; }
+  .float-item { position: absolute; will-change: transform; font-size: 28px; opacity: 0.6; }
+
+  .scroll-cue { position: absolute; bottom: 40px; left: 50%; transform: translateX(-50%); font-size: 12px; letter-spacing: 3px; color: var(--espresso); opacity: 0.6; display: flex; flex-direction: column; align-items: center; gap: 10px; }
+  .scroll-cue .stick { width: 1px; height: 40px; background: var(--espresso); overflow: hidden; }
+  .scroll-cue .stick::after { content: ''; display: block; width: 1px; height: 16px; background: var(--gold); animation: stickMove 2s infinite; }
+  @keyframes stickMove { 0% { transform: translateY(-16px); } 100% { transform: translateY(40px); } }
+
+  /* ---------- SECTIONS ---------- */
+  section { padding: 120px 0; position: relative; transition: background 1s ease; }
+  .sec-head { max-width: 700px; margin: 0 auto 70px; text-align: center; }
+  .sec-tag { font-family: 'Cormorant Garamond', serif; font-style: italic; color: var(--gold); letter-spacing: 3px; font-size: 16px; display: block; margin-bottom: 12px; }
+  .sec-title { font-size: clamp(32px, 4.5vw, 48px); margin: 0 0 20px; }
+  .sec-desc { font-family: 'Markazi Text', serif; font-size: 22px; color: #4b3b2c; line-height: 1.7; }
+  body.golden-mode .sec-desc { color: #D8BD8D; }
+  .reveal { opacity: 0; transform: translateY(40px); transition: opacity 0.8s ease, transform 0.8s; }
+  .reveal.in { opacity: 1; transform: none; }
+
+  /* ---------- BODY SHAPES ---------- */
+  #shapes { background: linear-gradient(180deg, transparent, rgba(124,123,76,.06) 40%, transparent); }
+  .shape-row { display: flex; justify-content: center; gap: 22px; flex-wrap: wrap; margin-bottom: 50px; }
+  .shape-btn {
+    background: #fff; border: 1.5px solid var(--line); border-radius: 22px;
+    padding: 22px 20px 16px; width: 150px; text-align: center; transition: 0.35s; cursor: pointer;
+  }
+  body.golden-mode .shape-btn { background: #1F1812; }
+  .shape-btn svg { width: 60px; height: 100px; margin-bottom: 10px; }
+  .shape-btn span { display: block; font-weight: 700; font-size: 15px; }
+  .shape-btn:hover, .shape-btn.active { border-color: var(--gold); transform: translateY(-6px); box-shadow: var(--shadow); background: linear-gradient(180deg, #fff, #FBF6EC); }
+  body.golden-mode .shape-btn:hover, body.golden-mode .shape-btn.active { background: linear-gradient(180deg, #1F1812, #2C241B); }
+  .shape-panel {
+    display: none; background: #fff; border-radius: 28px; padding: 44px; box-shadow: var(--shadow); border: 1px solid var(--line);
+  }
+  body.golden-mode .shape-panel { background: #1F1812; }
+  .shape-panel.active { display: grid; grid-template-columns: 220px 1fr; gap: 40px; animation: panelIn 0.5s ease; }
+  @keyframes panelIn { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+  .shape-panel .p-fig { display: flex; align-items: center; justify-content: center; }
+  .shape-panel .p-fig svg { width: 150px; }
+  .shape-panel h3 { font-size: 26px; margin: 0 0 6px; }
+  .shape-panel .p-note { font-family: 'Markazi Text', serif; font-size: 19px; color: #4b3b2c; margin-bottom: 18px; }
+  body.golden-mode .shape-panel .p-note { color: #D8BD8D; }
+  .p-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 18px 30px; }
+  .p-cols h4 { margin: 0 0 8px; font-size: 14px; color: var(--gold); letter-spacing: 1px; }
+  .p-cols ul { margin: 0; padding-inline-start: 18px; font-size: 14.5px; line-height: 1.9; color: #463526; }
+  body.golden-mode .p-cols ul { color: #E7D9BE; }
+  .neutral-note { margin-top: 22px; font-size: 12.5px; color: #8a7a67; border-top: 1px dashed var(--line); padding-top: 14px; }
+
+  /* ---------- AI STYLIST ---------- */
+  #ai-stylist { background: var(--espresso); color: var(--ivory); }
+  #ai-stylist .sec-tag { color: var(--gold-soft); }
+  #ai-stylist .sec-desc { color: #e7d9c5; }
+  .builder-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: stretch; }
+  .ai-chat-box {
+    background: rgba(246,241,232,0.04); border: 1px solid rgba(246,241,232,0.1); border-radius: 32px;
+    padding: 32px; display: flex; flex-direction: column; gap: 24px; height: 100%;
+  }
+  #chatHistory { flex: 1; overflow-y: auto; max-height: 340px; display: flex; flex-direction: column; gap: 16px; padding: 10px; }
+  .ai-msg { padding: 16px 20px; border-radius: 20px; font-size: 15px; line-height: 1.7; animation: fadeInUp 0.5s ease; max-width: 90%; }
+  .ai-msg.bot { background: rgba(180,137,79,0.15); border-right: 3px solid var(--gold); border-radius: 20px 20px 20px 4px; align-self: flex-start; }
+  .ai-msg.user { background: rgba(246,241,232,0.1); border-left: 3px solid var(--ivory); border-radius: 20px 20px 4px 20px; align-self: flex-end; text-align: left; }
+  @keyframes fadeInUp { from { opacity: 0; transform: translateY(15px); } to { opacity: 1; transform: none; } }
+  
+  .ai-input-wrap { display: flex; gap: 12px; position: relative; }
+  #aiInput {
+    flex: 1; padding: 18px 24px; border-radius: 50px; border: 1.5px solid rgba(246,241,232,0.2);
+    background: transparent; color: var(--ivory); font-family: 'Tajawal'; font-size: 16px;
+  }
+  #aiInput:focus { outline: none; border-color: var(--gold); background: rgba(255,255,255,0.03); }
+  #aiSendBtn {
+    width: 56px; height: 56px; border-radius: 50%; border: none; background: var(--gold);
+    color: var(--ink); font-size: 22px; cursor: pointer; transition: 0.3s;
+    display: flex; align-items: center; justify-content: center;
+  }
+  #aiSendBtn:hover { transform: scale(1.1) rotate(-10deg); background: var(--gold-soft); }
+  
+  .quick-prompts { display: flex; gap: 10px; flex-wrap: wrap; margin-top: -10px; }
+  .quick-prompts small { color: var(--gold-soft); opacity: 0.7; width: 100%; margin-bottom: 6px; font-size: 13px; }
+  .quick-prompt {
+    background: none; border: 1px solid rgba(246,241,232,0.15); color: var(--ivory);
+    padding: 8px 18px; border-radius: 30px; font-size: 13px; cursor: pointer; transition: 0.3s; font-family: 'Tajawal';
+  }
+  .quick-prompt:hover { background: var(--gold); color: var(--ink); border-color: var(--gold); transform: translateY(-2px); }
+
+  .outfit-stage {
+    background: rgba(246,241,232,0.04); border: 1px solid rgba(246,241,232,0.1); border-radius: 32px;
+    padding: 40px 30px; text-align: center; position: relative;
+    display: flex; flex-direction: column; justify-content: center; min-height: 580px;
+  }
+  .outfit-stage svg { width: 300px; margin: 0 auto; display: block; filter: drop-shadow(0 15px 30px rgba(0,0,0,0.3)); }
+  
+  #aiThinking { display: none; flex-direction: column; align-items: center; justify-content: center; height: 100%; gap: 20px; }
+  .spinner { width: 44px; height: 44px; border: 3px solid rgba(246,241,232,0.1); border-top-color: var(--gold); border-radius: 50%; animation: spin 1s linear infinite; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  
+  #aiResult { display: none; text-align: center; animation: fadeInUp 0.8s ease; }
+  .outfit-info { margin-top: 24px; padding: 24px; background: rgba(246,241,232,0.05); border-radius: 20px; border: 1px dashed var(--gold-soft); }
+  .outfit-info h4 { color: var(--gold); margin: 0 0 10px; font-family: 'Reem Kufi'; font-size: 20px; }
+  .outfit-info p { font-family: 'Markazi Text'; font-size: 17px; color: #e7d9c5; margin: 0; line-height: 1.7; }
+  .lod-btn {
+    background: none; border: 1.5px dashed var(--gold-soft); color: var(--gold-soft);
+    padding: 12px 26px; border-radius: 30px; font-size: 14px; display: inline-flex; align-items: center; gap: 8px;
+    margin: 24px auto 0; transition: 0.3s; cursor: pointer; font-family: 'Tajawal';
+  }
+  .lod-btn:hover { background: var(--gold-soft); color: var(--ink); border-style: solid; transform: translateY(-2px); }
+
+  /* ---------- CULTURAL FUSION ---------- */
+  #fusion { background: linear-gradient(135deg, #f9f5ed, #efe6d6); }
+  body.golden-mode #fusion { background: linear-gradient(135deg, #120E0A, #1F1812); }
+  .fusion-stage {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 50px; align-items: center;
+    background: #fff; border-radius: 32px; padding: 50px; box-shadow: var(--shadow);
+  }
+  body.golden-mode .fusion-stage { background: #1F1812; }
+  .fusion-controls { display: flex; flex-direction: column; gap: 28px; }
+  .fusion-select label { display: block; font-size: 15px; font-weight: 700; margin-bottom: 12px; color: var(--espresso); }
+  body.golden-mode .fusion-select label { color: var(--gold); }
+  .fusion-options { display: flex; gap: 12px; flex-wrap: wrap; }
+  .fusion-opt {
+    padding: 10px 20px; border: 1.5px solid var(--line); border-radius: 30px;
+    background: #fff; font-size: 14px; font-weight: 500; transition: 0.3s; cursor: pointer;
+  }
+  body.golden-mode .fusion-opt { background: #120E0A; color: var(--ivory); }
+  .fusion-opt.active { background: var(--espresso); color: var(--ivory); border-color: var(--espresso); transform: scale(1.05); }
+  body.golden-mode .fusion-opt.active { background: var(--gold); color: var(--ink); border-color: var(--gold); }
+  
+  .fusion-visual {
+    display: flex; justify-content: center; align-items: center;
+    background: linear-gradient(180deg, rgba(180,137,79,0.05), transparent);
+    border-radius: 24px; padding: 30px; min-height: 500px; position: relative;
+  }
+  .fusion-visual svg { width: 100%; max-width: 350px; filter: drop-shadow(0 15px 30px rgba(0,0,0,0.1)); transition: all 0.8s; }
+  .fusion-badge {
+    position: absolute; bottom: 24px; background: var(--gold); color: var(--ink);
+    padding: 8px 20px; border-radius: 30px; font-size: 13px; font-weight: 700;
+    box-shadow: 0 4px 15px rgba(180,137,79,0.3);
+  }
+  .fusion-instruction {
+    position: absolute; top: 20px; background: rgba(255,255,255,0.9); padding: 10px 20px;
+    border-radius: 20px; font-size: 13px; color: var(--espresso); font-weight: 500;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  }
+
+  /* ---------- ARAB FASHION ---------- */
+  .country-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 24px; }
+  .country-card {
+    background: #fff; border: 1px solid var(--line); border-radius: 24px; padding: 32px 24px;
+    text-align: center; transition: 0.4s; position: relative; overflow: hidden; cursor: pointer;
+  }
+  body.golden-mode .country-card { background: #1F1812; }
+  .country-card::before {
+    content: ''; position: absolute; inset: 0;
+    background: linear-gradient(160deg, rgba(180,137,79,0.1), transparent 60%);
+    opacity: 0; transition: 0.4s;
+  }
+  .country-card:hover { transform: translateY(-8px); box-shadow: var(--shadow); border-color: var(--gold-soft); }
+  .country-card:hover::before { opacity: 1; }
+  .country-illustration {
+    width: 100%; height: 140px; margin-bottom: 16px; display: flex; align-items: center; justify-content: center;
+  }
+  .country-illustration svg { width: 100%; height: 100%; }
+  .flag { font-size: 32px; display: block; margin-bottom: 10px; }
+  .country-card b { font-size: 18px; display: block; margin-bottom: 6px; }
+  .country-card small { display: block; color: #8a7a67; font-size: 13px; }
+  body.golden-mode .country-card small { color: #D8BD8D; }
+
+  .modal-back {
+    position: fixed; inset: 0; background: rgba(36,27,20,0.6); backdrop-filter: blur(6px);
+    display: none; align-items: center; justify-content: center; z-index: 900; padding: 20px;
+  }
+  .modal-back.open { display: flex; }
+  .modal {
+    background: var(--ivory); max-width: 680px; width: 100%; border-radius: 32px; padding: 48px;
+    position: relative; max-height: 90vh; overflow-y: auto; box-shadow: 0 40px 100px rgba(0,0,0,0.4);
+    animation: modalIn 0.4s;
+  }
+  @keyframes modalIn { from { opacity: 0; transform: scale(0.92) translateY(20px); } to { opacity: 1; transform: none; } }
+  .modal-close {
+    position: absolute; top: 24px; left: 24px; background: rgba(0,0,0,0.05); border: none;
+    width: 40px; height: 40px; border-radius: 50%; font-size: 20px; color: var(--espresso);
+    cursor: pointer; transition: 0.3s; display: flex; align-items: center; justify-content: center;
+  }
+  .modal-close:hover { background: var(--gold); color: var(--ink); transform: rotate(90deg); }
+  .modal .flag { font-size: 48px; margin-bottom: 10px; }
+  .modal h3 { font-size: 32px; margin: 0 0 4px; }
+  .modal .region { color: var(--gold); font-size: 14px; letter-spacing: 2px; margin-bottom: 24px; display: block; font-weight: 700; }
+  .modal-sec { margin-bottom: 20px; }
+  .modal-sec h5 { margin: 0 0 8px; font-size: 14px; color: var(--olive); letter-spacing: 1px; font-weight: 700; }
+  .modal-sec p { margin: 0; font-size: 16px; line-height: 1.8; color: #463526; }
+  body.golden-mode .modal-sec p { color: #E7D9BE; }
+  .m-illus {
+    width: 100%; height: 200px; display: flex; align-items: center; justify-content: center;
+    margin-bottom: 10px; background: linear-gradient(180deg, rgba(180,137,79,0.08), transparent);
+    border-radius: 20px; overflow: hidden;
+  }
+  .m-illus svg { height: 85%; transition: transform 0.5s; }
+  .modal:hover .m-illus svg { transform: scale(1.05); }
+  .illus-note { font-size: 12px; color: #a3927c; text-align: center; margin-top: -5px; margin-bottom: 20px; font-style: italic; }
+
+  /* ---------- LEARN CARDS ---------- */
+  .learn-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 28px; }
+  .learn-card {
+    background: #fff; border: 1px solid var(--line); border-radius: 24px; overflow: hidden;
+    position: relative; transition: transform 0.4s, box-shadow 0.4s;
+  }
+  body.golden-mode .learn-card { background: #1F1812; }
+  .learn-card:hover { transform: translateY(-8px); box-shadow: var(--shadow); }
+  
+  .fabric-silk { background: linear-gradient(135deg, #f5f5f5 0%, #e0e0e0 50%, #f5f5f5 100%); background-size: 200% 200%; animation: shimmer 4s infinite; }
+  .fabric-velvet { background: radial-gradient(circle at 30% 30%, #4a3b2a 0%, #241B14 100%); color: #F6F1E8 !important; }
+  .fabric-velvet .learn-head b, .fabric-velvet .learn-body p { color: #F6F1E8 !important; }
+  .fabric-cotton { background-image: url("data:image/svg+xml,%3Csvg width='6' height='6' viewBox='0 0 6 6' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M1 3h1v1H1V3zm2-2h1v1H3V1z' fill='%23382b2008' fill-rule='evenodd'/%3E%3C/svg%3E"); }
+  @keyframes shimmer { 0% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } 100% { background-position: 0% 50%; } }
+
+  .learn-head { padding: 28px 24px; display: flex; justify-content: space-between; align-items: center; gap: 12px; position: relative; z-index: 2; cursor: pointer; }
+  .learn-head b { font-size: 18px; }
+  .learn-head .ic { font-size: 22px; color: var(--gold); transition: 0.4s; }
+  .learn-card.open .ic { transform: rotate(45deg); color: var(--rose); }
+  .learn-body { max-height: 0; overflow: hidden; transition: max-height 0.5s, padding 0.5s; padding: 0 24px; position: relative; z-index: 2; }
+  .learn-card.open .learn-body { max-height: 300px; padding-bottom: 28px; }
+  .learn-body p { margin: 0; font-size: 15px; line-height: 1.9; color: #463526; }
+  body.golden-mode .learn-body p { color: #E7D9BE; }
+
+  /* ---------- STYLE ORACLE ---------- */
+  #oracle { background: linear-gradient(180deg, rgba(180,137,79,0.06), transparent); }
+  .oracle-box { max-width: 650px; margin: 0 auto; text-align: center; }
+  .oracle-moods { display: flex; justify-content: center; gap: 16px; flex-wrap: wrap; margin-bottom: 40px; }
+  .mood-btn {
+    padding: 14px 28px; border-radius: 40px; border: 1.5px solid var(--line); background: #fff;
+    font-family: 'Tajawal'; font-size: 16px; font-weight: 700; color: var(--espresso); transition: 0.4s; cursor: pointer;
+  }
+  body.golden-mode .mood-btn { background: #1F1812; color: var(--ivory); border-color: var(--gold); }
+  .mood-btn:hover, .mood-btn.active { background: var(--gold); color: var(--ink); border-color: var(--gold); transform: scale(1.08); box-shadow: 0 8px 20px rgba(180,137,79,0.3); }
+  .oracle-result { display: none; perspective: 1000px; }
+  .oracle-result.show { display: block; animation: cardFlip 0.8s forwards; }
+  @keyframes cardFlip { from { opacity: 0; transform: rotateX(-15deg) translateY(30px); } to { opacity: 1; transform: rotateX(0) translateY(0); } }
+  .oracle-card {
+    background: #fff; border: 1px solid var(--gold-soft); border-radius: 28px; padding: 40px;
+    box-shadow: 0 20px 50px rgba(180,137,79,0.15); position: relative; overflow: hidden;
+  }
+  body.golden-mode .oracle-card { background: #1F1812; border-color: var(--gold); }
+  .oracle-card::before {
+    content: '❝'; position: absolute; top: 10px; right: 20px; font-size: 80px; color: var(--gold); opacity: 0.15; font-family: serif;
+  }
+  .oracle-icon { font-size: 36px; display: block; margin-bottom: 16px; }
+  .oracle-text { font-family: 'Markazi Text', serif; font-size: 26px; line-height: 1.6; color: var(--espresso); margin: 0 0 20px; }
+  body.golden-mode .oracle-text { color: var(--gold-soft); }
+  .oracle-author { font-family: 'Cormorant Garamond', serif; font-style: italic; color: var(--gold); font-size: 15px; letter-spacing: 1px; }
+
+  /* ---------- QUIZ ---------- */
+  #quiz { background: linear-gradient(180deg, rgba(201,156,147,0.08), transparent); }
+  .quiz-box {
+    max-width: 680px; margin: 0 auto; background: #fff; border-radius: 32px;
+    box-shadow: var(--shadow); padding: 48px; border: 1px solid var(--line); position: relative; overflow: hidden;
+  }
+  body.golden-mode .quiz-box { background: #1F1812; }
+  .quiz-progress { height: 6px; background: var(--line); border-radius: 6px; margin-bottom: 36px; overflow: hidden; }
+  .quiz-progress i { display: block; height: 100%; background: linear-gradient(90deg, var(--gold), var(--rose)); width: 0%; transition: width 0.6s; }
+  .q-text { font-size: 24px; font-weight: 700; margin-bottom: 28px; line-height: 1.4; }
+  .q-opts { display: flex; flex-direction: column; gap: 14px; }
+  .q-opt {
+    text-align: right; padding: 18px 24px; border-radius: 16px; border: 1.5px solid var(--line);
+    background: transparent; font-size: 16px; transition: 0.3s; cursor: pointer; font-family: 'Tajawal'; font-weight: 500;
+  }
+  .q-opt:hover { border-color: var(--gold); background: rgba(180,137,79,0.05); transform: translateX(-5px); }
+  
+  .quiz-result { display: none; text-align: center; }
+  .quiz-result.show { display: block; animation: fadeInUp 0.6s ease; }
+  .result-badge { font-size: 16px; letter-spacing: 3px; color: var(--gold); font-family: 'Cormorant Garamond', serif; font-style: italic; font-weight: 600; }
+  .result-title { font-size: 36px; margin: 12px 0 20px; color: var(--espresso); }
+  body.golden-mode .result-title { color: var(--gold); }
+  .result-tips { font-family: 'Markazi Text', serif; font-size: 20px; color: #4b3b2c; max-width: 480px; margin: 0 auto 30px; line-height: 1.7; }
+  body.golden-mode .result-tips { color: #D8BD8D; }
+  
+  .radar-container { width: 260px; height: 260px; margin: 0 auto 30px; position: relative; }
+  .radar-svg { width: 100%; height: 100%; transform: rotate(-90deg); }
+  .radar-bg { fill: none; stroke: var(--line); stroke-width: 1.5; }
+  .radar-axis { stroke: var(--line); stroke-width: 1.5; }
+  .radar-data { fill: rgba(180,137,79,0.25); stroke: var(--gold); stroke-width: 2.5; stroke-dasharray: 1000; stroke-dashoffset: 1000; transition: stroke-dashoffset 2s; }
+  .radar-label { font-size: 11px; fill: var(--espresso); font-family: 'Tajawal'; font-weight: 700; }
+  body.golden-mode .radar-label { fill: var(--gold-soft); }
+  
+  .restart { font-size: 14px; text-decoration: underline; background: none; border: none; color: var(--espresso); margin-top: 15px; cursor: pointer; font-family: 'Tajawal'; }
+
+  /* ---------- TESTIMONIALS ---------- */
+  #testimonials { background: linear-gradient(180deg, transparent, rgba(201,156,147,0.08)); }
+  .testimonials-container { position: relative; max-width: 900px; margin: 0 auto; }
+  .testimonials-track { display: flex; gap: 28px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 20px 10px; scrollbar-width: none; }
+  .testimonials-track::-webkit-scrollbar { display: none; }
+  
+  .testimonial-card {
+    flex: 0 0 340px; background: #fff; border: 1px solid var(--line); border-radius: 28px;
+    padding: 32px 28px; scroll-snap-align: center; position: relative; transition: 0.4s;
+    box-shadow: 0 10px 30px rgba(56,43,32,0.06);
+  }
+  body.golden-mode .testimonial-card { background: #1F1812; }
+  .testimonial-card:hover { transform: translateY(-6px); box-shadow: var(--shadow); border-color: var(--gold-soft); }
+  
+  .testimonial-card::before {
+    content: '❝'; position: absolute; top: 10px; right: 20px; font-size: 70px; color: var(--gold); opacity: 0.15; font-family: serif; line-height: 1;
+  }
+  
+  .testimonial-stars { color: var(--gold); font-size: 16px; margin-bottom: 14px; letter-spacing: 2px; }
+  .testimonial-text { font-family: 'Markazi Text', serif; font-size: 17px; line-height: 1.7; color: #463526; margin-bottom: 20px; min-height: 80px; }
+  body.golden-mode .testimonial-text { color: #E7D9BE; }
+  
+  .testimonial-author { display: flex; align-items: center; gap: 14px; padding-top: 18px; border-top: 1px dashed var(--line); }
+  .author-avatar {
+    width: 48px; height: 48px; border-radius: 50%; background: linear-gradient(135deg, var(--gold), var(--rose));
+    display: flex; align-items: center; justify-content: center; color: var(--ivory); font-weight: 700; font-size: 18px;
+    box-shadow: 0 4px 12px rgba(180,137,79,0.3);
+  }
+  .author-info b { display: block; font-size: 15px; color: var(--espresso); }
+  body.golden-mode .author-info b { color: var(--gold); }
+  .author-info small { font-size: 12px; color: #8a7a67; font-style: italic; }
+  
+  .testimonials-nav { display: flex; justify-content: center; gap: 16px; margin-top: 30px; }
+  .testimonials-nav button {
+    width: 44px; height: 44px; border-radius: 50%; border: 1.5px solid var(--line);
+    background: #fff; color: var(--espresso); cursor: pointer; transition: 0.3s; font-size: 18px;
+    display: flex; align-items: center; justify-content: center;
+  }
+  body.golden-mode .testimonials-nav button { background: #1F1812; color: var(--ivory); border-color: var(--line); }
+  .testimonials-nav button:hover { background: var(--gold); color: var(--ink); border-color: var(--gold); transform: scale(1.1); }
+
+  /* ---------- CONTACT ---------- */
+  #contact { background: var(--sand); padding: 100px 0; }
+  body.golden-mode #contact { background: #120E0A; }
+  .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; }
+  .contact-info h3 { font-size: 32px; margin-bottom: 20px; }
+  .contact-info p { font-family: 'Markazi Text', serif; font-size: 18px; line-height: 1.7; color: #4b3b2c; margin-bottom: 30px; }
+  body.golden-mode .contact-info p { color: #D8BD8D; }
+  
+  .contact-item { display: flex; align-items: center; gap: 16px; margin-bottom: 20px; font-size: 16px; font-weight: 500; }
+  .contact-icon {
+    width: 50px; height: 50px; border-radius: 50%; background: var(--ivory);
+    display: flex; align-items: center; justify-content: center; font-size: 20px; color: var(--gold);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.05); transition: 0.3s; flex-shrink: 0;
+  }
+  body.golden-mode .contact-icon { background: #1F1812; }
+  .contact-item:hover .contact-icon { background: var(--gold); color: var(--ink); transform: scale(1.1) rotate(10deg); }
+
+  .social-hub { display: flex; flex-direction: column; align-items: center; text-align: center; }
+  .social-hub h4 { font-size: 20px; margin-bottom: 24px; color: var(--espresso); }
+  body.golden-mode .social-hub h4 { color: var(--gold); }
+  .social-icons { display: flex; gap: 20px; }
+  .social-btn {
+    width: 60px; height: 60px; border-radius: 50%; background: #fff; border: 1px solid var(--line);
+    display: flex; align-items: center; justify-content: center; color: var(--espresso);
+    transition: 0.4s; position: relative; overflow: hidden;
+  }
+  body.golden-mode .social-btn { background: #1F1812; color: var(--ivory); }
+  .social-btn svg { width: 24px; height: 24px; fill: currentColor; transition: 0.3s; position: relative; z-index: 1; }
+  .social-btn::before {
+    content: ''; position: absolute; inset: 0; background: var(--gold);
+    transform: translateY(100%); transition: transform 0.4s; z-index: 0;
+  }
+  .social-btn:hover::before { transform: translateY(0); }
+  .social-btn:hover { color: var(--ink); border-color: var(--gold); transform: translateY(-8px); box-shadow: 0 10px 25px rgba(180,137,79,0.3); }
+
+  /* ---------- SURPRISE ---------- */
+  .surprise-box {
+    position: fixed; bottom: 100px; left: 30px; z-index: 400;
+    background: var(--gold); color: var(--ink); padding: 14px 24px; border-radius: 50px;
+    font-weight: 700; font-size: 14px; box-shadow: 0 10px 30px rgba(180,137,79,0.4);
+    cursor: pointer; transition: 0.4s; display: flex; align-items: center; gap: 10px;
+    animation: float 3s ease-in-out infinite;
+  }
+  .surprise-box:hover { transform: scale(1.1); }
+  @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+
+  /* ---------- FOOTER ---------- */
+  footer { background: var(--ink); color: var(--ivory); padding: 80px 0 40px; text-align: center; position: relative; overflow: hidden; }
+  footer::before {
+    content: ''; position: absolute; top: 0; left: 0; right: 0; height: 1px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  }
+  footer .brand { justify-content: center; margin-bottom: 12px; }
+  footer .tagline { font-family: 'Cormorant Garamond', serif; font-style: italic; color: var(--gold-soft); letter-spacing: 3px; margin-bottom: 40px; font-size: 16px; }
+  .foot-links { display: flex; justify-content: center; gap: 32px; flex-wrap: wrap; list-style: none; padding: 0; margin: 0 0 40px; font-size: 15px; }
+  .foot-links a { text-decoration: none; opacity: 0.7; transition: 0.3s; position: relative; }
+  .foot-links a:hover { opacity: 1; color: var(--gold-soft); }
+  
+  .credit-signature {
+    margin-top: 40px; padding: 30px 20px; border-top: 1px solid rgba(246,241,232,0.1);
+    display: flex; flex-direction: column; align-items: center; gap: 12px;
+  }
+  .credit-signature .credit-label {
+    font-family: 'Cormorant Garamond', serif; font-style: italic; color: var(--gold-soft);
+    letter-spacing: 3px; font-size: 13px; opacity: 0.7;
+  }
+  .credit-signature .credit-name {
+    font-family: 'Reem Kufi', serif; font-size: 24px; font-weight: 700;
+    background: linear-gradient(135deg, var(--gold), var(--gold-soft), var(--gold));
+    background-size: 200% 200%;
+    -webkit-background-clip: text; background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: shimmerText 3s ease infinite;
+  }
+  @keyframes shimmerText { 0%, 100% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } }
+  .credit-signature .credit-role {
+    font-size: 13px; color: var(--gold-soft); opacity: 0.6; letter-spacing: 2px;
+    font-family: 'Cormorant Garamond', serif; font-style: italic;
+  }
+  .credit-signature .credit-divider {
+    width: 60px; height: 1px; background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    margin: 8px 0;
+  }
+  
+  .foot-bottom { font-size: 13px; opacity: 0.5; padding-top: 20px; max-width: 600px; margin: 0 auto; line-height: 1.6; }
+
+  /* ---------- EXTRAS ---------- */
+  #scrollProgress { position: fixed; top: 0; right: 0; left: 0; height: 3px; background: linear-gradient(90deg, var(--gold), var(--rose)); width: 0%; z-index: 999; }
+  #backTop {
+    position: fixed; bottom: 30px; left: 30px; width: 52px; height: 52px; border-radius: 50%;
+    background: var(--ink); color: var(--ivory); border: none; font-size: 20px; z-index: 600;
+    opacity: 0; pointer-events: none; transform: translateY(20px); transition: 0.4s;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2); cursor: pointer;
+  }
+  body.golden-mode #backTop { background: var(--gold); color: var(--ink); }
+  #backTop.show { opacity: 1; pointer-events: auto; transform: none; }
+  #backTop:hover { transform: translateY(-5px); }
+
+  #themeSwitcher { position: fixed; bottom: 30px; right: 30px; z-index: 600; display: flex; flex-direction: column; gap: 12px; }
+  .theme-btn {
+    width: 48px; height: 48px; border-radius: 50%; border: 2px solid var(--ivory); cursor: pointer;
+    box-shadow: 0 6px 16px rgba(0,0,0,0.15); transition: transform 0.4s; position: relative;
+  }
+  .theme-btn:hover { transform: scale(1.2); }
+  .theme-btn::after {
+    content: attr(data-tooltip); position: absolute; right: 60px; top: 50%; transform: translateY(-50%);
+    background: var(--ink); color: var(--ivory); padding: 6px 14px; border-radius: 8px; font-size: 13px;
+    white-space: nowrap; opacity: 0; pointer-events: none; transition: opacity 0.3s;
+  }
+  .theme-btn:hover::after { opacity: 1; }
+  .theme-marrakech { background: linear-gradient(135deg, #E2725B, #D4AF37); }
+  .theme-damascus { background: linear-gradient(135deg, #5B2A2A, #C5A059); }
+  .theme-khartoum { background: linear-gradient(135deg, #8B4513, #FFD700); }
+  .theme-default { background: linear-gradient(135deg, #B4894F, #7C7B4C); }
+
+  .confetti { position: fixed; width: 10px; height: 10px; z-index: 9999; pointer-events: none; }
+
+  @media(max-width: 900px) {
+    * { cursor: auto !important; } .cursor-dot, .cursor-ring, .thread-trail, .surprise-box { display: none !important; }
+    .hero-grid, .builder-grid, .fusion-stage, .contact-grid { grid-template-columns: 1fr; }
+    .hero-sub { margin: 0 auto 34px; }
+    .btn-row { justify-content: center; }
+    .hero-figure-wrap { height: 450px; order: -1; }
+    .shape-panel.active { grid-template-columns: 1fr; text-align: center; }
+    .p-cols { grid-template-columns: 1fr; text-align: right; }
+    .nav-links {
+      position: fixed; inset: 80px 0 0 0; background: var(--ivory); flex-direction: column;
+      align-items: center; padding-top: 40px; gap: 28px; font-size: 20px;
+      transform: translateY(-120%); opacity: 0; transition: 0.5s; z-index: 400;
+    }
+    .nav-links.open { transform: translateY(0); opacity: 1; }
+    .nav-toggle { display: flex; }
+    .testimonial-card { flex: 0 0 280px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Preloader -->
+<div id="preloader">
+  <div class="loader-text">أطياف | ATYAF</div>
+  <div class="loader-line"></div>
+</div>
+
+<div class="cursor-dot" id="cursorDot"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+<div id="scrollProgress"></div>
+<button id="backTop" aria-label="العودة للأعلى">↑</button>
+<div class="surprise-box" id="surpriseBtn" onclick="triggerSurprise()">
+  <span>🎁</span> اكتشفي مفاجأتك اليوم
+</div>
+
+<div id="themeSwitcher">
+  <div class="theme-btn theme-default" data-tooltip="الأطياف الافتراضي" onclick="setTheme('default')"></div>
+  <div class="theme-btn theme-marrakech" data-tooltip="أجواء مراكش" onclick="setTheme('marrakech')"></div>
+  <div class="theme-btn theme-damascus" data-tooltip="أجواء دمشق" onclick="setTheme('damascus')"></div>
+  <div class="theme-btn theme-khartoum" data-tooltip="أجواء الخرطوم" onclick="setTheme('khartoum')"></div>
+</div>
+
+<nav id="navbar">
+  <div class="wrap nav-inner">
+    <a href="#hero" class="brand" id="brandLogo">
+      <span class="display" style="font-size:28px;">أطياف</span>
+      <small>ATYAF</small>
+    </a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#hero">الرئيسية</a></li>
+      <li><a href="#shapes">اكتشفي جسمك</a></li>
+      <li><a href="#ai-stylist">المصمم الذكي</a></li>
+      <li><a href="#fusion">دمج ثقافي</a></li>
+      <li><a href="#arab">أزياء عربية</a></li>
+      <li><a href="#testimonials">آراء الناس</a></li>
+      <li><a href="#contact">تواصلي معنا</a></li>
+    </ul>
+    <button class="nav-toggle" id="navToggle" aria-label="القائمة"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+
+<header id="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="eyebrow">Fashion · Culture · Identity</span>
+      <h1 class="hero-title">اكتشفي <span class="accent">أسلوبك</span>…<br>واحكي حكايتك بالموضة</h1>
+      <p class="hero-sub">مجلة أزياء تفاعلية، ومتحف رقمي للأزياء العربية، ومستشارة تنسيق شخصية مدعومة بالذكاء الاصطناعي — في تجربة واحدة فاخرة.</p>
+      <div class="btn-row">
+        <a href="#ai-stylist" class="btn-magnetic btn-solid">جرّبي المصمم الذكي</a>
+        <a href="#arab" class="btn-magnetic">استكشفي الثقافات</a>
+      </div>
+    </div>
+    <div class="hero-figure-wrap">
+      <svg id="croquis" viewBox="0 0 300 620" xmlns="http://www.w3.org/2000/svg">
+        <ellipse class="croquis-fill" cx="150" cy="90" rx="34" ry="40" opacity=".15"/>
+        <path class="croquis-line" d="M118 55 C112 15 188 15 182 55 C190 70 186 92 178 100 C182 78 172 62 150 62 C128 62 118 78 122 100 C114 92 110 70 118 55 Z"/>
+        <path class="croquis-line" d="M120 68 C120 100 132 118 150 118 C168 118 180 100 180 68"/>
+        <path class="croquis-line" d="M140 116 L140 138 M160 116 L160 138"/>
+        <path class="croquis-line" d="M100 165 C100 145 118 138 150 138 C182 138 200 145 200 165 C210 230 214 300 196 360 C190 420 196 470 206 540 M100 165 C90 230 86 300 104 360 C110 420 104 470 94 540"/>
+        <path class="croquis-line croquis-fill" d="M104 175 C104 220 96 300 92 360 C150 385 150 385 208 360 C204 300 196 220 196 175 C180 160 120 160 104 175 Z"/>
+        <path class="croquis-line" d="M104 165 C82 200 70 250 78 300"/>
+        <path class="croquis-line" d="M196 165 C218 200 230 250 222 300"/>
+        <path class="croquis-line" d="M94 540 C90 570 92 595 96 615"/>
+        <path class="croquis-line" d="M206 540 C210 570 208 595 204 615"/>
+      </svg>
+      <div class="float-item" style="top:8%; right:4%;" data-depth="30">🧵</div>
+      <div class="float-item" style="bottom:14%; left:2%;" data-depth="50">✂️</div>
+      <div class="float-item" style="top:44%; left:-4%;" data-depth="20">🪡</div>
+      <div class="float-item" style="bottom:6%; right:10%;" data-depth="40"></div>
+    </div>
+  </div>
+  <div class="scroll-cue"><span>مرّري للأسفل</span><span class="stick"></span></div>
+</header>
+
+<section id="shapes">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="sec-tag">Know Your Shape</span>
+      <h2 class="sec-title">اكتشفي شكل جسمك</h2>
+      <p class="sec-desc">كل شكل جسم له سحره الخاص. اضغطي على أي شكل لتتعرّفي على القصّات التي تُبرز إطلالتك.</p>
+    </div>
+    <div class="shape-row reveal" id="shapeButtons"></div>
+    <div id="shapePanels" class="reveal"></div>
+  </div>
+</section>
+
+<!-- ================= AI STYLIST ================= -->
+<section id="ai-stylist">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="sec-tag">AI Style Assistant</span>
+      <h2 class="sec-title">مصمّم أطياف الذكي</h2>
+      <p class="sec-desc">صِفّي إطلالتك المثالية بكلمات بسيطة، ودعي الذكاء الاصطناعي ينسجها لكِ برسومات كروكي احترافية.</p>
+    </div>
+    <div class="builder-grid reveal">
+      <div class="ai-chat-box">
+        <div id="chatHistory">
+          <div class="ai-msg bot">
+            أهلاً بكِ! أنا مساعد "أطياف" الشخصي. ✨<br>
+            أخبرتني: ما المناسبة؟ وما اللون المفضل؟ <br>(مثال: <em>"فستان سهرة أسود"</em> أو <em>"بنطال مع بلوزة زيتية"</em> أو <em>"تنورة مع تيشيرت"</em>)
+          </div>
+        </div>
+        <div class="ai-input-wrap">
+          <input type="text" id="aiInput" placeholder="اكتبي وصف إطلالتك هنا...">
+          <button id="aiSendBtn"></button>
+        </div>
+        <div class="quick-prompts">
+          <small>اقتراحات سريعة:</small>
+          <button class="quick-prompt">فستان سهرة أسود</button>
+          <button class="quick-prompt">بنطال مع بلوزة زيتية</button>
+          <button class="quick-prompt">تنورة مع تيشيرت أبيض</button>
+          <button class="quick-prompt">جاكيت مع بنطال</button>
+        </div>
+      </div>
+      <div class="outfit-stage" id="aiStage" style="opacity:0.6;">
+        <div id="aiThinking">
+          <div class="spinner"></div>
+          <p style="font-family:'Markazi Text'; font-size:18px; color:var(--gold-soft);">جاري نسج الخيوط وتحليل الذوق... </p>
+        </div>
+        <div id="aiResult">
+          <svg id="aiOutfitSvg" viewBox="0 0 300 620" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="dressGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" style="stop-color:#EFE6D6;stop-opacity:1" />
+                <stop offset="100%" style="stop-color:#D8BD8D;stop-opacity:1" />
+              </linearGradient>
+              <filter id="softShadow" x="-50%" y="-50%" width="200%" height="200%">
+                <feGaussianBlur in="SourceAlpha" stdDeviation="3"/>
+                <feOffset dx="2" dy="4" result="offsetblur"/>
+                <feComponentTransfer><feFuncA type="linear" slope="0.3"/></feComponentTransfer>
+                <feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge>
+              </filter>
+            </defs>
+            
+            <!-- Mannequin -->
+            <g opacity="0.15" stroke="var(--ivory)" stroke-width="1" fill="none">
+              <ellipse cx="150" cy="45" rx="22" ry="28"/>
+              <path d="M140 70 L140 90 M160 70 L160 90"/>
+              <path d="M125 95 Q150 100 175 95"/>
+              <path d="M120 165 L120 300 M180 165 L180 300"/>
+            </g>
+            
+            <!-- Main Outfit Group -->
+            <g id="aiOutfitGroup" filter="url(#softShadow)"></g>
+          </svg>
+          
+          <div class="outfit-info">
+            <h4 id="aiOutfitName">في انتظار إلهامكِ...</h4>
+            <p id="aiOutfitDesc">اكتبي وصفاً في المحادثة لرؤية السحر يحدث.</p>
+          </div>
+          <button id="aiRegenerate" class="lod-btn">🔄 صمّم لي شيئاً مختلفاً</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CULTURAL FUSION ================= -->
+<section id="fusion">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="sec-tag">Fusion Studio</span>
+      <h2 class="sec-title">استوديو الدمج الثقافي</h2>
+      <p class="sec-desc">ادمجي زيّاً علوياً من دولة مع زيّ سفلي من دولة أخرى لخلق إطلالة هجينة فريدة بأنماط نسيج حقيقية.</p>
+    </div>
+    <div class="fusion-stage reveal">
+      <div class="fusion-controls">
+        <div class="fusion-select">
+          <label>الجزء العلوي (من)</label>
+          <div class="fusion-options" id="fusionTopOpts"></div>
+        </div>
+        <div class="fusion-select">
+          <label>الجزء السفلي (من)</label>
+          <div class="fusion-options" id="fusionBotOpts"></div>
+        </div>
+        <p style="font-size:14px; color:var(--olive); margin-top:10px;">💡 دمج فني تجريبي يحتفي بتنوع الأزياء العربية.</p>
+      </div>
+      <div class="fusion-visual" id="fusionVisual">
+        <div class="fusion-instruction">👆 اختاري الدولتين لرؤية الدمج</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= ARAB FASHION ================= -->
+<section id="arab">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="sec-tag">Heritage Gallery</span>
+      <h2 class="sec-title">أزياء العالم العربي</h2>
+      <p class="sec-desc">رحلة ثقافية عبر الأزياء التقليدية. مرّري الماوس على البطاقات لتشعري بأجواء كل بلد.</p>
+    </div>
+    <div class="country-grid reveal" id="countryGrid"></div>
+  </div>
+</section>
+
+<div class="modal-back" id="modalBack">
+  <div class="modal" id="modalContent"></div>
+</div>
+
+<!-- ================= LEARN ================= -->
+<section id="learn">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="sec-tag">Fashion Notes</span>
+      <h2 class="sec-title">اعرفي أكثر</h2>
+      <p class="sec-desc">حرّكي الماوس فوق البطاقات لتري تأثير التموج. (جرّبي تمرير الماوس فوق أنواع الأقمشة!)</p>
+    </div>
+    <div class="learn-grid reveal" id="learnGrid"></div>
+  </div>
+</section>
+
+<!-- ================= STYLE ORACLE ================= -->
+<section id="oracle">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="sec-tag">Style Oracle</span>
+      <h2 class="sec-title">مستشارة الأطياف السحرية</h2>
+      <p class="sec-desc">اختاري ما يعبر عن مزاجك اليوم، ودع الأطياف تهديك وصية أسلوب فريدة.</p>
+    </div>
+    <div class="oracle-box reveal">
+      <div class="oracle-moods">
+        <button class="mood-btn" data-mood="مغامر">🦋 مغامر</button>
+        <button class="mood-btn" data-mood="هادئ">☕ هادئ</button>
+        <button class="mood-btn" data-mood="ملكي"> ملكي</button>
+        <button class="mood-btn" data-mood="مرح">🎨 مرح</button>
+      </div>
+      <div class="oracle-result" id="oracleResult">
+        <div class="oracle-card">
+          <span class="oracle-icon">✨</span>
+          <p class="oracle-text" id="oracleText"></p>
+          <small class="oracle-author" id="oracleAuthor"></small>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= QUIZ ================= -->
+<section id="quiz">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="sec-tag">Style Quiz</span>
+      <h2 class="sec-title">ما هو أسلوبك؟</h2>
+      <p class="sec-desc">أجيبي عن بضعة أسئلة بسيطة لنكتشف معًا ملفّك الشخصي في الموضة.</p>
+    </div>
+    <div class="quiz-box reveal">
+      <div class="quiz-progress"><i id="quizBar"></i></div>
+      <div id="quizBody"></div>
+      <div class="quiz-result" id="quizResult">
+        <span class="result-badge">Your Style Profile</span>
+        <h3 class="result-title" id="resultTitle"></h3>
+        <div class="radar-container">
+          <svg class="radar-svg" viewBox="0 0 200 200">
+            <polygon class="radar-bg" points="100,20 180,70 150,170 50,170 20,70"/>
+            <polygon class="radar-bg" points="100,40 160,75 140,150 60,150 40,75" opacity=".5"/>
+            <polygon class="radar-bg" points="100,60 140,80 130,130 70,130 60,80" opacity=".3"/>
+            <line class="radar-axis" x1="100" y1="100" x2="100" y2="20"/>
+            <line class="radar-axis" x1="100" y1="100" x2="180" y2="70"/>
+            <line class="radar-axis" x1="100" y1="100" x2="150" y2="170"/>
+            <line class="radar-axis" x1="100" y1="100" x2="50" y2="170"/>
+            <line class="radar-axis" x1="100" y1="100" x2="20" y2="70"/>
+            <text class="radar-label" x="100" y="15" text-anchor="middle">عصري</text>
+            <text class="radar-label" x="190" y="65" text-anchor="start">كلاسيكي</text>
+            <text class="radar-label" x="160" y="185" text-anchor="middle">كاجوال</text>
+            <text class="radar-label" x="40" y="185" text-anchor="middle">رومانسي</text>
+            <text class="radar-label" x="10" y="65" text-anchor="end">تراثي</text>
+            <polygon id="radarData" class="radar-data" points="100,100 100,100 100,100 100,100 100,100"/>
+          </svg>
+        </div>
+        <p class="result-tips" id="resultTips"></p>
+        <button class="restart btn-magnetic" id="restartQuiz" style="margin:0 auto;">أعيدي الاختبار ↺</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= TESTIMONIALS ================= -->
+<section id="testimonials">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="sec-tag">Community Voices</span>
+      <h2 class="sec-title">آراء الناس عن أطياف</h2>
+      <p class="sec-desc">تجارب حقيقية من فتيات اكتشفن أسلوبهن الفريد عبر رحلتهن مع أطياف.</p>
+    </div>
+    <div class="testimonials-container reveal">
+      <div class="testimonials-track" id="testimonialsTrack"></div>
+      <div class="testimonials-nav">
+        <button onclick="scrollTestimonials(-1)" aria-label="السابق">→</button>
+        <button onclick="scrollTestimonials(1)" aria-label="التالي">←</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CONTACT ================= -->
+<section id="contact">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="sec-tag">Get in Touch</span>
+      <h2 class="sec-title">تواصلي مع عالم أطياف</h2>
+      <p class="sec-desc">نحن هنا للإجابة على استفساراتك، واقتراحاتك، أو حتى لمجرد إلقاء التحية.</p>
+    </div>
+    <div class="contact-grid reveal">
+      <div class="contact-info">
+        <h3>معلومات التواصل</h3>
+        <p>فريق "أطياف" متاح لمساعدتك في اكتشاف أسلوبك أو التعاون في مشاريع ثقافية مميزة.</p>
+        
+        <div class="contact-item">
+          <div class="contact-icon"></div>
+          <div>
+            <div style="font-size:13px; opacity:0.7; margin-bottom:4px;">الهاتف / واتساب</div>
+            <div dir="ltr" style="text-align:right;">+966 000000000000</div>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">️</div>
+          <div>
+            <div style="font-size:13px; opacity:0.7; margin-bottom:4px;">البريد الإلكتروني</div>
+            <div>hello@atyaf-fashion.com</div>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">📍</div>
+          <div>
+            <div style="font-size:13px; opacity:0.7; margin-bottom:4px;">المقر الرئيسي</div>
+            <div>الرياض، المملكة العربية السعودية</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="social-hub">
+        <h4>تابعينا على منصات التواصل</h4>
+        <div class="social-icons">
+          <a href="#" class="social-btn" title="Instagram">
+            <svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+          </a>
+          <a href="#" class="social-btn" title="TikTok">
+            <svg viewBox="0 0 24 24"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg>
+          </a>
+          <a href="#" class="social-btn" title="Pinterest">
+            <svg viewBox="0 0 24 24"><path d="M12.017 0c-6.626 0-12.017 5.391-12.017 12.017 0 5.084 3.163 9.426 7.627 11.174-.105-.949-.2-2.405.042-3.441.218-.937 1.407-5.965 1.407-5.965s-.359-.719-.359-1.782c0-1.668.967-2.914 2.171-2.914 1.023 0 1.518.769 1.518 1.69 0 1.029-.655 2.568-.994 3.995-.283 1.194.599 2.169 1.777 2.169 2.133 0 3.772-2.249 3.772-5.495 0-2.873-2.064-4.882-5.012-4.882-3.414 0-5.418 2.561-5.418 5.207 0 1.031.397 2.138.893 2.738.098.119.112.224.083.345l-.333 1.36c-.053.22-.174.267-.402.161-1.499-.698-2.436-2.889-2.436-4.649 0-3.785 2.75-7.262 7.929-7.262 4.163 0 7.398 2.967 7.398 6.931 0 4.136-2.607 7.464-6.227 7.464-1.216 0-2.359-.631-2.75-1.378l-.748 2.853c-.271 1.043-1.002 2.35-1.492 3.146 1.124.345 2.306.535 3.55.535 6.626 0 12.017-5.391 12.017-12.017 0-6.626-5.391-12.017-12.017-12.017z"/></svg>
+          </a>
+          <a href="#" class="social-btn" title="X (Twitter)">
+            <svg viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+          </a>
+        </div>
+        <p style="margin-top:24px; font-size:14px; opacity:0.7; max-width:300px;">
+          شاركونا إبداعاتكم باستخدام وسم <br><strong style="color:var(--gold);">#أطياف_ستايل</strong>
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FOOTER ================= -->
+<footer id="about">
+  <div class="wrap">
+    <div class="brand"><span class="display" style="font-size:32px;">أطياف</span></div>
+    <p class="tagline">Fashion • Culture • Identity</p>
+    <ul class="foot-links">
+      <li><a href="#hero">عن الموقع</a></li>
+      <li><a href="#contact">تواصل معنا</a></li>
+      <li><a href="#arab">المصادر الثقافية</a></li>
+      <li><a href="#testimonials">آراء الناس</a></li>
+    </ul>
+    
+    <!-- Credit Signature -->
+    <div class="credit-signature">
+      <span class="credit-label">إعداد وتنفيذ</span>
+      <div class="credit-divider"></div>
+      <span class="credit-name">رنا عماد</span>
+      <span class="credit-role">Rana Emad — Creative Developer & Designer</span>
+      <div class="credit-divider"></div>
+    </div>
+    
+    <div class="foot-bottom">
+      © 2026 أطياف ATYAF — منصّة أزياء وثقافة تفاعلية فاخرة.<br>
+      تم التطوير بحب وشغف لإبراز جمال الأزياء العربية.
+    </div>
+  </div>
+</footer>
+
+<script>
+/* ============ PRELOADER ============ */
+window.addEventListener('load', () => {
+  setTimeout(() => { document.getElementById('preloader').classList.add('hidden'); }, 1500);
+});
+
+/* ============ CUSTOM CURSOR ============ */
+const cursorDot = document.getElementById('cursorDot');
+const cursorRing = document.getElementById('cursorRing');
+let mouseX = 0, mouseY = 0, ringX = 0, ringY = 0;
+
+document.addEventListener('mousemove', (e) => {
+  mouseX = e.clientX; mouseY = e.clientY;
+  cursorDot.style.left = mouseX + 'px';
+  cursorDot.style.top = mouseY + 'px';
+  if(Math.random() > 0.88) {
+    const trail = document.createElement('div');
+    trail.className = 'thread-trail';
+    trail.style.left = mouseX + 'px';
+    trail.style.top = mouseY + 'px';
+    document.body.appendChild(trail);
+    trail.animate([{opacity: 0.6, transform: 'scale(1)'}, {opacity: 0, transform: 'scale(0) translateY(10px)'}], {duration: 800});
+    setTimeout(() => trail.remove(), 800);
+  }
+});
+
+function animateRing() {
+  ringX += (mouseX - ringX) * 0.15;
+  ringY += (mouseY - ringY) * 0.15;
+  cursorRing.style.left = ringX + 'px';
+  cursorRing.style.top = ringY + 'px';
+  requestAnimationFrame(animateRing);
+}
+animateRing();
+
+const interactives = document.querySelectorAll('a, button, .country-card, .learn-card, .fusion-opt, .mood-btn, .q-opt, .social-btn, .shape-btn');
+interactives.forEach(el => {
+  el.addEventListener('mouseenter', () => cursorRing.classList.add('hover'));
+  el.addEventListener('mouseleave', () => cursorRing.classList.remove('hover'));
+});
+
+/* ============ MAGNETIC & RIPPLE ============ */
+document.querySelectorAll('.btn-magnetic, .social-btn, .mood-btn').forEach(btn => {
+  btn.addEventListener('mousemove', (e) => {
+    const rect = btn.getBoundingClientRect();
+    const x = e.clientX - rect.left - rect.width / 2;
+    const y = e.clientY - rect.top - rect.height / 2;
+    btn.style.transform = `translate(${x * 0.2}px, ${y * 0.2}px)`;
+  });
+  btn.addEventListener('mouseleave', () => { btn.style.transform = 'translate(0, 0)'; });
+  btn.addEventListener('click', function(e) {
+    const ripple = document.createElement('span');
+    ripple.className = 'ripple';
+    const rect = this.getBoundingClientRect();
+    ripple.style.left = (e.clientX - rect.left) + 'px';
+    ripple.style.top = (e.clientY - rect.top) + 'px';
+    this.appendChild(ripple);
+    setTimeout(() => ripple.remove(), 600);
+  });
+});
+
+/* ============ SCROLL & NAV ============ */
+const scrollProgress = document.getElementById('scrollProgress');
+const backTop = document.getElementById('backTop');
+window.addEventListener('scroll', () => {
+  const h = document.documentElement;
+  const pct = (h.scrollTop) / (h.scrollHeight - h.clientHeight) * 100;
+  scrollProgress.style.width = pct + '%';
+  backTop.classList.toggle('show', h.scrollTop > 500);
+});
+backTop.addEventListener('click', () => window.scrollTo({top:0, behavior:'smooth'}));
+
+const navbar = document.getElementById('navbar');
+window.addEventListener('scroll', () => navbar.classList.toggle('scrolled', window.scrollY > 50));
+const navToggle = document.getElementById('navToggle');
+const navLinks = document.getElementById('navLinks');
+navToggle.addEventListener('click', () => navLinks.classList.toggle('open'));
+navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => navLinks.classList.remove('open')));
+
+/* ============ REVEAL ============ */
+const revealEls = document.querySelectorAll('.reveal');
+const io = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);} });
+}, {threshold:0.1});
+revealEls.forEach(el => io.observe(el));
+
+/* ============ HERO CROQUIS ============ */
+document.querySelectorAll('#croquis .croquis-line').forEach((path, i) => {
+  const len = path.getTotalLength ? path.getTotalLength() : 300;
+  path.style.strokeDasharray = len;
+  path.style.strokeDashoffset = len;
+  path.style.transition = `stroke-dashoffset 1.5s ease ${i*0.1}s`;
+  requestAnimationFrame(() => requestAnimationFrame(() => { path.style.strokeDashoffset = 0; }));
+});
+
+const floaters = document.querySelectorAll('.float-item');
+document.getElementById('hero').addEventListener('mousemove', (e) => {
+  const {innerWidth:w, innerHeight:h} = window;
+  const x = (e.clientX - w/2)/w, y = (e.clientY - h/2)/h;
+  floaters.forEach(f => {
+    const depth = f.dataset.depth || 30;
+    f.style.transform = `translate(${x*depth}px, ${y*depth}px)`;
+  });
+});
+
+/* ============ BODY SHAPES ============ */
+const shapeIcon = (type) => {
+  const paths = {
+    pear: "M30 5 C20 5 18 15 20 22 C10 35 5 65 12 85 C16 96 44 96 48 85 C55 65 50 35 40 22 C42 15 40 5 30 5 Z",
+    hourglass: "M14 8 C46 8 46 8 46 8 C46 30 32 34 32 34 C32 34 46 38 46 60 C46 92 14 92 14 92 C14 92 14 92 14 60 C14 38 28 34 28 34 C28 34 14 30 14 8 Z",
+    rectangle: "M16 8 L44 8 C46 30 46 30 44 50 C48 70 48 70 44 92 L16 92 C12 70 12 70 16 50 C14 30 14 30 16 8 Z",
+    apple: "M18 10 C40 4 46 14 44 26 C56 40 56 78 40 90 C30 96 22 96 16 90 C4 80 2 42 14 26 C10 14 12 12 18 10 Z",
+    triangle: "M12 8 C48 8 48 8 48 8 C48 8 44 40 40 50 C46 65 46 80 30 92 C14 80 14 65 20 50 C16 40 12 8 12 8 Z"
+  };
+  return `<svg viewBox="0 0 60 100"><path d="${paths[type]}" fill="none" stroke="var(--espresso)" stroke-width="2.4" stroke-linejoin="round"/></svg>`;
+};
+
+const shapes = [
+  {id:'pear', name:'الكمثرى', icon:'pear', note:'الوركان أوسع قليلًا من الأكتاف، مع خصر واضح.', cuts:['قصّات A-line','فساتين بأعلى مزخرف'], skirts:['تنورة مطوية خفيفة'], dresses:['فستان بخط A'], jackets:['جاكيت قصير عند الخصر'], colors:['فاتحة للأعلى وداكنة للأسفل']},
+  {id:'hourglass', name:'الساعة الرملية', icon:'hourglass', note:'الأكتاف والوركان بعرض متقارب، مع خصر محدد.', cuts:['قصّات تبرز الخصر','فساتين ملتفة'], skirts:['تنورة قلم كلاسيكية'], dresses:['فستان Wrap'], jackets:['جاكيت بحزام'], colors:['الألوان الموحّدة']},
+  {id:'rectangle', name:'المستطيل', icon:'rectangle', note:'الأكتاف والخصر والوركان بعرض متقارب نسبيًا.', cuts:['تفاصيل عند الخصر'], skirts:['تنورة بطيات Peplum'], dresses:['فستان بحزام واضح'], jackets:['جاكيت قصير مع حزام'], colors:['دمج لونين لتقسيم الجسم بصريًا']},
+  {id:'apple', name:'التفاحة', icon:'apple', note:'منطقة منتصف الجسم أكثر امتلاءً.', cuts:['خطوط رأسية متدفقة'], skirts:['تنورة بخط A ناعم'], dresses:['فستان إمباير Empire'], jackets:['جاكيت مفتوح بطول متوسط'], colors:['داكن وموحّد في المنتصف']},
+  {id:'triangle', name:'المثلث المقلوب', icon:'triangle', note:'الأكتاف أوسع من الوركين.', cuts:['تُلطّف خط الكتف'], skirts:['تنورة دائرية واسعة'], dresses:['فستان بخط A'], jackets:['جاكيت بأكتاف ناعمة'], colors:['هادئة للأعلى وحيوية للأسفل']},
+];
+
+const shapeButtonsEl = document.getElementById('shapeButtons');
+const shapePanelsEl = document.getElementById('shapePanels');
+shapes.forEach(s => {
+  const btn = document.createElement('button');
+  btn.className = 'shape-btn'; btn.dataset.id = s.id;
+  btn.innerHTML = `${shapeIcon(s.icon)}<span>${s.name}</span>`;
+  shapeButtonsEl.appendChild(btn);
+
+  const panel = document.createElement('div');
+  panel.className = 'shape-panel'; panel.id = 'panel-'+s.id;
+  panel.innerHTML = `
+    <div class="p-fig">${shapeIcon(s.icon).replace('viewBox="0 0 60 100"','viewBox="0 0 60 100" style="width:150px"')}</div>
+    <div>
+      <h3>شكل ${s.name}</h3>
+      <p class="p-note">${s.note}</p>
+      <div class="p-cols">
+        <div><h4>القصّات</h4><ul>${s.cuts.map(c=>`<li>${c}</li>`).join('')}</ul></div>
+        <div><h4>التنانير</h4><ul>${s.skirts.map(c=>`<li>${c}</li>`).join('')}</ul></div>
+        <div><h4>الفساتين</h4><ul>${s.dresses.map(c=>`<li>${c}</li>`).join('')}</ul></div>
+        <div><h4>الجاكيتات</h4><ul>${s.jackets.map(c=>`<li>${c}</li>`).join('')}</ul></div>
+      </div>
+      <div class="p-cols" style="margin-top:12px;"><div><h4>الألوان</h4><ul>${s.colors.map(c=>`<li>${c}</li>`).join('')}</ul></div></div>
+      <div class="neutral-note">كل الأشكال جميلة بطبيعتها — هذه مجرد أفكار لتنسيقات قد تُحبين تجربتها.</div>
+    </div>`;
+  shapePanelsEl.appendChild(panel);
+});
+shapeButtonsEl.addEventListener('click', (e) => {
+  const btn = e.target.closest('.shape-btn'); if(!btn) return;
+  document.querySelectorAll('.shape-btn').forEach(b=>b.classList.remove('active'));
+  document.querySelectorAll('.shape-panel').forEach(p=>p.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById('panel-'+btn.dataset.id).classList.add('active');
+});
+shapeButtonsEl.firstChild.classList.add('active');
+shapePanelsEl.firstChild.classList.add('active');
+
+/* ============ AI STYLIST — COMPREHENSIVE DESIGNS ============ */
+const aiInput = document.getElementById('aiInput');
+const aiSendBtn = document.getElementById('aiSendBtn');
+const chatHistory = document.getElementById('chatHistory');
+const aiStage = document.getElementById('aiStage');
+const aiThinking = document.getElementById('aiThinking');
+const aiResult = document.getElementById('aiResult');
+
+// Comprehensive outfit database with dresses, pants, skirts, tops
+const styleDatabase = [
+  {
+    keywords: ['سهرة', 'أسود', 'ملكي', 'فستان سهرة'],
+    type: 'dress',
+    // Elegant Evening Gown
+    outfit: `
+      <path d="M 120 95 C 115 100 112 115 112 130 C 112 145 115 160 120 175 L 180 175 C 185 160 188 145 188 130 C 188 115 185 100 180 95 C 170 88 130 88 120 95 Z" fill="#1a1a1a" stroke="var(--ivory)" stroke-width="1.5"/>
+      <path d="M 122 95 Q 150 108 178 95" fill="none" stroke="var(--ivory)" stroke-width="1.5"/>
+      <path d="M 118 173 Q 150 180 182 173 L 182 183 Q 150 190 118 183 Z" fill="#B4894F" opacity="0.6"/>
+      <path d="M 118 183 C 115 220 112 260 110 300 C 108 340 115 380 120 420 C 125 460 130 500 125 540 C 122 560 118 575 115 590 L 185 590 C 182 575 178 560 175 540 C 170 500 175 460 180 420 C 185 380 192 340 190 300 C 188 260 185 220 182 183 Z" fill="#1a1a1a" stroke="var(--ivory)" stroke-width="1.5"/>
+      <path d="M 130 200 C 128 280 125 380 122 500" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="1.5"/>
+      <path d="M 150 200 L 150 590" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="1"/>
+      <path d="M 170 200 C 172 280 175 380 178 500" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="1.5"/>
+      <path d="M 115 590 Q 150 600 185 590" fill="none" stroke="var(--ivory)" stroke-width="2"/>
+    `,
+    name: "إطلالة السهرة الملكية",
+    desc: "فستان أسود طويل بقصة Mermaid أنيقة، يضيق عند الركبتين ثم يتسع بلمسة دراماتيكية."
+  },
+  {
+    keywords: ['عمل', 'كاجوال', 'زيتي', 'أخضر', 'بنطال', 'بلوزة'],
+    type: 'pants_top',
+    // Professional Pants Outfit
+    outfit: `
+      <!-- Blouse -->
+      <path d="M 122 95 C 118 100 115 115 115 130 C 115 145 118 160 122 175 L 178 175 C 182 160 185 145 185 130 C 185 115 182 100 178 95 C 168 88 132 88 122 95 Z" fill="#7C7B4C" stroke="var(--ivory)" stroke-width="1.5"/>
+      <path d="M 125 95 L 150 105 L 175 95" fill="none" stroke="var(--ivory)" stroke-width="1.5"/>
+      <!-- Pants -->
+      <path d="M 120 175 L 120 300 C 120 350 118 400 115 450 L 145 580 L 155 580 L 185 450 C 182 400 180 350 180 300 L 180 175 Z" fill="#5a5a38" stroke="var(--ivory)" stroke-width="1.5"/>
+      <path d="M 135 300 L 135 580" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="1"/>
+      <path d="M 165 300 L 165 580" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="1"/>
+      <!-- Jacket -->
+      <path d="M 115 100 C 100 115 90 140 85 180 C 82 220 85 260 90 300 L 118 295 C 115 260 113 220 115 180 C 117 150 120 125 125 108 Z" fill="#382B20" stroke="var(--ivory)" stroke-width="1.5" opacity="0.9"/>
+      <path d="M 185 100 C 200 115 210 140 215 180 C 218 220 215 260 210 300 L 182 295 C 185 260 187 220 185 180 C 183 150 180 125 175 108 Z" fill="#382B20" stroke="var(--ivory)" stroke-width="1.5" opacity="0.9"/>
+    `,
+    name: "إطلالة العمل العصرية",
+    desc: "بنطال زيتي مع بلوزة أنيقة وجاكيت طويل. يجمع بين الاحترافية والأناقة."
+  },
+  {
+    keywords: ['يومي', 'ربيعي', 'وردي', 'مريح', 'تنورة', 'تيشيرت'],
+    type: 'skirt_top',
+    // Casual Skirt Outfit
+    outfit: `
+      <!-- T-shirt -->
+      <path d="M 125 95 C 122 100 120 115 120 130 C 120 145 122 158 125 170 L 175 170 C 178 158 180 145 180 130 C 180 115 178 100 175 95 C 165 90 135 90 125 95 Z" fill="#FFFFFF" stroke="var(--espresso)" stroke-width="1.5"/>
+      <path d="M 128 95 Q 150 102 172 95" fill="none" stroke="var(--espresso)" stroke-width="1.5"/>
+      <!-- Skirt -->
+      <path d="M 123 170 C 115 220 100 280 85 360 C 75 420 68 480 65 540 L 235 540 C 232 480 225 420 215 360 C 200 280 185 220 177 170 Z" fill="#C99C93" stroke="var(--espresso)" stroke-width="1.5"/>
+      <path d="M 130 200 C 120 280 105 380 90 480" fill="none" stroke="rgba(0,0,0,0.1)" stroke-width="1.5"/>
+      <path d="M 150 200 L 150 540" fill="none" stroke="rgba(0,0,0,0.08)" stroke-width="1"/>
+      <path d="M 170 200 C 180 280 195 380 210 480" fill="none" stroke="rgba(0,0,0,0.1)" stroke-width="1.5"/>
+      <path d="M 65 540 Q 150 555 235 540" fill="none" stroke="var(--espresso)" stroke-width="2"/>
+    `,
+    name: "إطلالة الربيع المشرقة",
+    desc: "تنورة وردية منسابة مع تيشيرت أبيض بسيط. مثالية للأيام المشمسة."
+  },
+  {
+    keywords: ['ذهبي', 'مميز', 'حفلة', 'تخرج'],
+    type: 'dress',
+    // Golden Glamour Dress
+    outfit: `
+      <path d="M 118 95 C 114 100 112 115 112 130 C 112 145 115 160 120 175 L 180 175 C 185 160 188 145 188 130 C 188 115 186 100 182 95 C 172 88 128 88 118 95 Z" fill="#C9A05F" stroke="var(--ivory)" stroke-width="1.5"/>
+      <path d="M 120 95 Q 150 110 180 95" fill="none" stroke="var(--ivory)" stroke-width="1.5"/>
+      <path d="M 118 173 Q 150 180 182 173 L 182 183 Q 150 190 118 183 Z" fill="#B4894F" opacity="0.8"/>
+      <path d="M 118 183 C 112 220 100 280 85 360 C 75 420 70 480 68 540 C 67 560 66 580 65 590 L 235 590 C 234 580 233 560 232 540 C 230 480 225 420 215 360 C 200 280 188 220 182 183 Z" fill="#C9A05F" stroke="var(--ivory)" stroke-width="1.5"/>
+      <path d="M 128 200 C 118 280 100 380 85 500" fill="none" stroke="rgba(255,255,255,0.2)" stroke-width="1.5"/>
+      <path d="M 150 200 L 150 590" fill="none" stroke="rgba(255,255,255,0.15)" stroke-width="1"/>
+      <path d="M 172 200 C 182 280 200 380 215 500" fill="none" stroke="rgba(255,255,255,0.2)" stroke-width="1.5"/>
+      <path d="M 65 590 Q 150 605 235 590" fill="none" stroke="var(--ivory)" stroke-width="2"/>
+    `,
+    name: "إطلالة الذهب الخالص",
+    desc: "فستان ذهبي لامع يضيق عند الخصر ثم يتسع بانسيابية. خيار لا يُنسى للحفلات."
+  },
+  {
+    keywords: ['كاجوال', 'جينز', 'تيشيرت', 'يومي'],
+    type: 'pants_top',
+    // Casual Jeans Outfit
+    outfit: `
+      <!-- T-shirt -->
+      <path d="M 125 95 C 122 100 120 115 120 130 C 120 145 122 160 125 175 L 175 175 C 178 160 180 145 180 130 C 180 115 178 100 175 95 C 165 90 135 90 125 95 Z" fill="#F6F1E8" stroke="var(--espresso)" stroke-width="1.5"/>
+      <path d="M 128 95 Q 150 102 172 95" fill="none" stroke="var(--espresso)" stroke-width="1.5"/>
+      <!-- Jeans -->
+      <path d="M 120 175 L 120 300 C 120 350 118 400 115 450 L 145 580 L 155 580 L 185 450 C 182 400 180 350 180 300 L 180 175 Z" fill="#4A5568" stroke="var(--espresso)" stroke-width="1.5"/>
+      <path d="M 135 300 L 135 580" fill="none" stroke="rgba(255,255,255,0.15)" stroke-width="1"/>
+      <path d="M 165 300 L 165 580" fill="none" stroke="rgba(255,255,255,0.15)" stroke-width="1"/>
+    `,
+    name: "إطلالة الكاجوال اليومية",
+    desc: "جينز كلاسيكي مع تيشيرت أبيض. الراحة والأناقة في آن واحد."
+  },
+  {
+    keywords: ['تنورة', 'قصيرة', 'صيفي', 'مريح'],
+    type: 'skirt_top',
+    // Summer Skirt Outfit
+    outfit: `
+      <!-- Crop Top -->
+      <path d="M 125 95 C 122 100 120 115 120 130 C 120 145 122 158 125 170 L 175 170 C 178 158 180 145 180 130 C 180 115 178 100 175 95 C 165 90 135 90 125 95 Z" fill="#FFFFFF" stroke="var(--espresso)" stroke-width="1.5"/>
+      <path d="M 128 95 Q 150 102 172 95" fill="none" stroke="var(--espresso)" stroke-width="1.5"/>
+      <!-- Mini Skirt -->
+      <path d="M 123 170 C 118 200 110 240 100 290 L 200 290 C 190 240 182 200 177 170 Z" fill="#E7D9BE" stroke="var(--espresso)" stroke-width="1.5"/>
+      <path d="M 130 190 L 130 290" fill="none" stroke="rgba(0,0,0,0.08)" stroke-width="1"/>
+      <path d="M 170 190 L 170 290" fill="none" stroke="rgba(0,0,0,0.08)" stroke-width="1"/>
+    `,
+    name: "إطلالة الصيف المريحة",
+    desc: "تنورة قصيرة مع بلوزة خفيفة. مثالية للأيام الحارة."
+  }
+];
+
+function addMessage(text, isUser = false) {
+  const msg = document.createElement('div');
+  msg.className = `ai-msg ${isUser ? 'user' : 'bot'}`;
+  msg.innerHTML = text;
+  chatHistory.appendChild(msg);
+  chatHistory.scrollTop = chatHistory.scrollHeight;
+}
+
+function updateOutfitDesign(design) {
+  const outfitGroup = document.getElementById('aiOutfitGroup');
+  outfitGroup.innerHTML = design.outfit;
+}
+
+function processAIRequest() {
+  const text = aiInput.value.trim();
+  if (!text) return;
+  addMessage(text, true);
+  aiInput.value = '';
+  aiStage.style.opacity = '1';
+  aiResult.style.display = 'none';
+  aiThinking.style.display = 'flex';
+
+  setTimeout(() => {
+    aiThinking.style.display = 'none';
+    aiResult.style.display = 'block';
+    let match = styleDatabase.find(item => item.keywords.some(k => text.includes(k)));
+    if (!match) {
+      match = styleDatabase[Math.floor(Math.random() * styleDatabase.length)];
+      addMessage(`لم أتأكد من التفاصيل تماماً، لكن حدسي كمصممة يقول إن هذه الإطلالة ستعجبكِ! `);
+    } else {
+      addMessage(`فهمتُ طلبكِ! لقد صممت لكِ إطلالة تجمع بين الأناقة والراحة. 🪡`);
+    }
+    updateOutfitDesign(match);
+    document.getElementById('aiOutfitName').textContent = match.name;
+    document.getElementById('aiOutfitDesc').textContent = match.desc;
+  }, 1800);
+}
+
+aiSendBtn.addEventListener('click', processAIRequest);
+aiInput.addEventListener('keypress', (e) => { if (e.key === 'Enter') processAIRequest(); });
+document.querySelectorAll('.quick-prompt').forEach(btn => {
+  btn.addEventListener('click', () => { aiInput.value = btn.textContent; processAIRequest(); });
+});
+document.getElementById('aiRegenerate').addEventListener('click', () => {
+  addMessage("أريد شيئاً مختلفاً هذه المرة!");
+  aiInput.value = "فستان مميز ومفاجئ";
+  processAIRequest();
+});
+
+/* ============ CULTURAL FUSION WITH DETAILED ILLUSTRATIONS ============ */
+const fusionCountries = [
+  {id:'sudan', name:'السودان', c1:'#F6F1E8', c2:'#B4894F', pattern:'wrap'},
+  {id:'palestine', name:'فلسطين', c1:'#F6F1E8', c2:'#7A2222', pattern:'crosshatch'},
+  {id:'morocco', name:'المغرب', c1:'#3F5B3A', c2:'#D4AF37', pattern:'diamond'},
+  {id:'syria', name:'سوريا', c1:'#5B2A2A', c2:'#D8BD8D', pattern:'embroidery'},
+  {id:'egypt', name:'مصر', c1:'#D8BD8D', c2:'#3E8E8A', pattern:'stripes'},
+  {id:'saudi', name:'السعودية', c1:'#241B14', c2:'#B4894F', pattern:'embroidery'}
+];
+let fusionState = {top:'sudan', bot:'palestine'};
+
+function renderFusion(){
+  const topC = fusionCountries.find(c=>c.id===fusionState.top);
+  const botC = fusionCountries.find(c=>c.id===fusionState.bot);
+  
+  let patternDef = '';
+  let topPattern = '';
+  let botPattern = '';
+  
+  if(topC.pattern === 'wrap') {
+    patternDef = `<pattern id="topPat" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M0 10 L10 0 M-2 2 L2 -2" stroke="${topC.c2}" stroke-width="1" opacity="0.3"/></pattern>`;
+    topPattern = 'url(#topPat)';
+  } else if(topC.pattern === 'embroidery') {
+    patternDef = `<pattern id="topPat" width="8" height="8" patternUnits="userSpaceOnUse"><circle cx="4" cy="4" r="2" fill="${topC.c2}" opacity="0.4"/></pattern>`;
+    topPattern = 'url(#topPat)';
+  }
+  
+  if(botC.pattern === 'crosshatch') {
+    patternDef += `<pattern id="botPat" width="8" height="8" patternUnits="userSpaceOnUse"><path d="M4 0 L8 4 L4 8 L0 4 Z" fill="none" stroke="${botC.c2}" stroke-width="1.5" opacity="0.4"/></pattern>`;
+    botPattern = 'url(#botPat)';
+  } else if(botC.pattern === 'stripes') {
+    patternDef += `<pattern id="botPat" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M0 0 H10 M0 5 H10" stroke="${botC.c2}" stroke-width="2" opacity="0.3"/></pattern>`;
+    botPattern = 'url(#botPat)';
+  }
+  
+  document.getElementById('fusionVisual').innerHTML = `
+    <svg viewBox="0 0 220 480" xmlns="http://www.w3.org/2000/svg">
+      <defs>${patternDef}</defs>
+      
+      <!-- Top Bodice with detailed illustration -->
+      <g>
+        <path d="M110 30 C85 30 80 50 83 62 C68 74 62 105 68 155 L152 155 C158 105 152 74 137 62 C140 50 135 30 110 30 Z" fill="${topC.c1}" stroke="var(--espresso)" stroke-width="2"/>
+        <path d="M110 30 C85 30 80 50 83 62 C68 74 62 105 68 155 L152 155 C158 105 152 74 137 62 C140 50 135 30 110 30 Z" fill="${topPattern}" opacity="0.6"/>
+        <path d="M92 62 Q110 72 128 62" fill="none" stroke="var(--espresso)" stroke-width="2"/>
+        <circle cx="110" cy="45" r="12" fill="none" stroke="var(--espresso)" stroke-width="1.5"/>
+      </g>
+      
+      <!-- Seam Line -->
+      <line x1="58" y1="155" x2="162" y2="155" stroke="var(--gold)" stroke-width="3" stroke-dasharray="6 6"/>
+      
+      <!-- Bottom Skirt with detailed illustration -->
+      <g>
+        <path d="M68 155 C62 220 50 340 42 450 L178 450 C170 340 158 220 152 155 Z" fill="${botC.c1}" stroke="var(--espresso)" stroke-width="2"/>
+        <path d="M68 155 C62 220 50 340 42 450 L178 450 C170 340 158 220 152 155 Z" fill="${botPattern}" opacity="0.6"/>
+        <!-- Decorative belt -->
+        <path d="M68 155 Q110 165 152 155 L152 170 Q110 180 68 170 Z" fill="var(--gold)" opacity="0.8"/>
+      </g>
+      
+      <!-- Labels -->
+      <text x="110" y="20" text-anchor="middle" font-size="12" fill="var(--gold)" font-family="Tajawal" font-weight="700">${topC.name}</text>
+      <text x="110" y="470" text-anchor="middle" font-size="12" fill="var(--gold)" font-family="Tajawal" font-weight="700">${botC.name}</text>
+    </svg>
+    <div class="fusion-badge">${topC.name} + ${botC.name}</div>`;
+}
+
+['Top', 'Bot'].forEach(pos => {
+  const opts = document.getElementById(`fusion${pos}Opts`);
+  const defaultId = pos === 'Top' ? 'sudan' : 'palestine';
+  fusionCountries.forEach(c => {
+    const btn = document.createElement('button');
+    btn.className = `fusion-opt ${c.id===defaultId?'active':''}`;
+    btn.textContent = c.name;
+    btn.onclick = () => {
+      opts.querySelectorAll('.fusion-opt').forEach(b=>b.classList.remove('active'));
+      btn.classList.add('active');
+      fusionState[pos.toLowerCase()] = c.id;
+      renderFusion();
+    };
+    opts.appendChild(btn);
+  });
+});
+renderFusion();
+
+/* ============ ARAB FASHION WITH ILLUSTRATIONS ============ */
+const countries = [
+  {flag:'🇸🇩', name:'السودان', region:'حوض النيل', color:'rgba(237,217,190,0.4)', illus:{c1:'#EDE3CF', c2:'#B4894F', pattern:'wrap'}, garments:'الثوب السوداني — قماش طويل يُلف بأناقة.', fabrics:'أقمشة قطنية وحريرية خفيفة.', colors:'ألوان زاهية في المناسبات، وأبيض يوميًا.', occasions:'يُلبس يوميًا وفي الأعراس.'},
+  {flag:'🇸🇾', name:'سوريا', region:'بلاد الشام', color:'rgba(91,42,42,0.1)', illus:{c1:'#5B2A2A', c2:'#D8BD8D', pattern:'embroidery'}, garments:'الزي الدمشقي التقليدي والقنباز.', fabrics:'الحرير والمخمل وتطريز الأغباني الذهبي.', colors:'الأحمر والأخضر الزيتي مع ذهبي.', occasions:'الأعراس والمناسبات الثقافية.'},
+  {flag:'🇸🇦', name:'السعودية', region:'شبه الجزيرة', color:'rgba(36,27,20,0.1)', illus:{c1:'#241B14', c2:'#B4894F', pattern:'embroidery'}, garments:'الثوب النجدي والزي الحجازي والعسيري.', fabrics:'قطن وحرير مع تطريز فضي وذهبي.', colors:'أسود وترابي في نجد، زاهية في عسير.', occasions:'الأعياد ومهرجانات كالجنادرية.'},
+  {flag:'🇸', name:'فلسطين', region:'بلاد الشام', color:'rgba(122,34,34,0.1)', illus:{c1:'#F6F1E8', c2:'#7A2222', pattern:'crosshatch'}, garments:'الثوب الفلسطيني المطرز.', fabrics:'قطن وكتان مع تطريز يدوي دقيق.', colors:'الأحمر والأسود هما الأكثر شيوعًا.', occasions:'الأعراس والمناسبات الوطنية.'},
+  {flag:'🇲🇦', name:'المغرب', region:'المغرب العربي', color:'rgba(63,91,58,0.1)', illus:{c1:'#3F5B3A', c2:'#B4894F', pattern:'diamond'}, garments:'القفطان المغربي الفاخر والجلباب.', fabrics:'حرير وقطن بأزرار العقّاد وتطريز صقلي.', colors:'أخضر، ذهبي، أزرق ملكي.', occasions:'أعراس المغرب الأشهر.'},
+  {flag:'🇪🇬', name:'مصر', region:'شمال أفريقيا', color:'rgba(62,142,138,0.1)', illus:{c1:'#D8BD8D', c2:'#3E8E8A', pattern:'stripes'}, garments:'الجلابية والطرحة الصعيدية وأزياء النوبة.', fabrics:'القطن المصري وأقمشة مطرزة ملونة.', colors:'ترابية في الجلابية، زاهية في النوبة.', occasions:'يوميًا في الريف، ومزينة للأعياد.'},
+];
+
+const grid = document.getElementById('countryGrid');
+const arabSection = document.getElementById('arab');
+
+countries.forEach(c => {
+  const card = document.createElement('button');
+  card.className = 'country-card';
+  
+  // Create illustration SVG
+  const illustrationSVG = `
+    <svg viewBox="0 0 140 140" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <pattern id="pat-${c.name}" width="8" height="8" patternUnits="userSpaceOnUse">
+          ${c.illus.pattern === 'wrap' ? '<path d="M0 8 L8 0" stroke="' + c.illus.c2 + '" stroke-width="1" opacity="0.3"/>' : ''}
+          ${c.illus.pattern === 'crosshatch' ? '<path d="M4 0 L8 4 L4 8 L0 4 Z" fill="none" stroke="' + c.illus.c2 + '" stroke-width="1.5" opacity="0.4"/>' : ''}
+          ${c.illus.pattern === 'embroidery' ? '<circle cx="4" cy="4" r="2" fill="' + c.illus.c2 + '" opacity="0.4"/>' : ''}
+          ${c.illus.pattern === 'diamond' ? '<path d="M4 0 L8 4 L4 8 L0 4 Z" fill="' + c.illus.c2 + '" opacity="0.3"/>' : ''}
+          ${c.illus.pattern === 'stripes' ? '<path d="M0 0 H8 M0 4 H8" stroke="' + c.illus.c2 + '" stroke-width="2" opacity="0.3"/>' : ''}
+        </pattern>
+      </defs>
+      <path d="M70 14 C50 14 46 30 50 40 C34 52 26 90 30 140 L110 140 C114 90 106 52 90 40 C94 30 90 14 70 14 Z" fill="${c.illus.c1}" stroke="var(--espresso)" stroke-width="1.5"/>
+      <path d="M70 14 C50 14 46 30 50 40 C34 52 26 90 30 140 L110 140 C114 90 106 52 90 40 C94 30 90 14 70 14 Z" fill="url(#pat-${c.name})" opacity="0.5"/>
+      <circle cx="70" cy="26" r="12" fill="none" stroke="var(--espresso)" stroke-width="1.5"/>
+    </svg>
+  `;
+  
+  card.innerHTML = `
+    <div class="country-illustration">${illustrationSVG}</div>
+    <span class="flag">${c.flag}</span>
+    <b>${c.name}</b>
+    <small>${c.region}</small>
+  `;
+  
+  card.addEventListener('mouseenter', () => { arabSection.style.background = `linear-gradient(180deg, var(--ivory), ${c.color})`; });
+  card.addEventListener('mouseleave', () => { arabSection.style.background = 'transparent'; });
+  card.addEventListener('click', () => openCountry(c));
+  grid.appendChild(card);
+});
+
+const modalBack = document.getElementById('modalBack');
+const modalContent = document.getElementById('modalContent');
+function openCountry(c){
+  modalContent.innerHTML = `
+    <button class="modal-close" id="modalCloseBtn">✕</button>
+    <div class="m-illus">
+      <svg viewBox="0 0 140 180" width="150" xmlns="http://www.w3.org/2000/svg">
+        <path d="M70 14 C50 14 46 30 50 40 C34 52 26 90 30 140 C30 156 110 156 110 140 C114 90 106 52 90 40 C94 30 90 14 70 14 Z" fill="${c.illus.c1}" stroke="var(--espresso)" stroke-width="1.5"/>
+        <circle cx="70" cy="26" r="12" fill="none" stroke="var(--espresso)" stroke-width="1.5"/>
+        <g transform="translate(70,74)">
+          ${c.illus.pattern==='stripes' ? `<path d="M-30 -10 H30 M-30 10 H30 M-30 30 H30" stroke="${c.illus.c2}" stroke-width="5"/>` : 
+            c.illus.pattern==='crosshatch' ? `<path d="M-26 -8 L26 34 M26 -8 L-26 34" stroke="${c.illus.c2}" stroke-width="2.6"/>` :
+            `<path d="M-28 30 C-28 -6 28 -6 28 30" stroke="${c.illus.c2}" stroke-width="4" fill="none"/><circle cx="0" cy="-2" r="4" fill="${c.illus.c2}"/>`}
+        </g>
+      </svg>
+    </div>
+    <div class="illus-note">رسم توضيحي فني مستوحى من الزي التقليدي</div>
+    <span class="flag">${c.flag}</span>
+    <h3>${c.name}</h3>
+    <span class="region">${c.region}</span>
+    <div class="modal-sec"><h5>الملابس التقليدية</h5><p>${c.garments}</p></div>
+    <div class="modal-sec"><h5>الأقمشة</h5><p>${c.fabrics}</p></div>
+    <div class="modal-sec"><h5>الألوان</h5><p>${c.colors}</p></div>
+    <div class="modal-sec"><h5>المناسبات</h5><p>${c.occasions}</p></div>
+  `;
+  modalBack.classList.add('open');
+  document.getElementById('modalCloseBtn').addEventListener('click', closeModal);
+}
+function closeModal(){ modalBack.classList.remove('open'); }
+modalBack.addEventListener('click', (e) => { if(e.target===modalBack) closeModal(); });
+
+/* ============ LEARN ============ */
+const learnData = [
+  {t:'الحرير (Silk)', body:'نسيج بروتيني طبيعي، ناعم ولامع. ينساب على الجسم ببرودة، مما يجعله مثالياً للمناسبات المسائية والفخمة.', texture: 'fabric-silk'},
+  {t:'المخمل (Velvet)', body:'قماش كثيف ذو وبر ناعم يمنح إحساساً بالفخامة والدفء. يمتص الضوء ويعكسه بزوايا مختلفة، مما يمنحه عمقاً لونياً فريداً.', texture: 'fabric-velvet'},
+  {t:'القطن (Cotton)', body:'الأكثر شيوعاً وتنوعاً. يسمح بمرور الهواء، مما يجعله الخيار الأول للأجواء الحارة والإطلالات اليومية المريحة.', texture: 'fabric-cotton'},
+  {t:'تنسيق الألوان', body:'الألوان المتقاربة تمنح انسجامًا هادئًا، والمتقابلة تمنح تباينًا جريئًا وحيويًا. قاعدة 60-30-10 هي مفتاح التوازن.', texture: ''},
+  {t:'تاريخ الأزياء العربية', body:'كثير من الأزياء كالقفطان والعباءة تطورت عبر قرون لتلائم المناخ وتحمل رمزية ثقافية عميقة تعكس الهوية.', texture: ''},
+  {t:'معنى الزخارف', body:'التطريز يشير أحيانًا إلى مكان المنشأ أو الحالة الاجتماعية، كما في التطريز الفلسطيني والسوداني، حيث تحكي كل غرزة حكاية.', texture: ''},
+];
+const learnGrid = document.getElementById('learnGrid');
+learnData.forEach(l => {
+  const card = document.createElement('div');
+  card.className = `learn-card ${l.texture || ''}`;
+  card.innerHTML = `<div class="learn-head"><b>${l.t}</b><span class="ic">+</span></div><div class="learn-body"><p>${l.body}</p></div>`;
+  card.addEventListener('mousemove', (e) => {
+    const rect = card.getBoundingClientRect();
+    const ripple = document.createElement('span');
+    ripple.className = 'ripple';
+    ripple.style.left = (e.clientX - rect.left) + 'px';
+    ripple.style.top = (e.clientY - rect.top) + 'px';
+    card.appendChild(ripple);
+    setTimeout(() => ripple.remove(), 600);
+  });
+  card.querySelector('.learn-head').addEventListener('click', () => card.classList.toggle('open'));
+  learnGrid.appendChild(card);
+});
+
+/* ============ STYLE ORACLE ============ */
+const oracleWisdom = {
+  'مغامر': { text: 'اليوم ليس يومًا للخبء، بل يوم للتألّق. ادمجي قطعة جريئة مع أساسيات هادئة، ودعي خطواتك تحكي قصة جرأة وثقة.', author: '— مستشارة أطياف' },
+  'هادئ': { text: 'الأناقة الحقيقية تكمن في الهدوء. اختاري الأقمشة الطبيعية المنسابة، ودعي الألوان الترابية تحتضن يومك بسلام.', author: '— مستشارة أطياف' },
+  'ملكي': { text: 'أنتِ لا ترتدين الملابس، بل الملابس من ترتديكِ. اهتمي بالتفاصيل الدقيقة: ساعة كلاسيكية، أو طرحة حريرية تضيف هالة من الفخامة.', author: '— مستشارة أطياف' },
+  'مرح': { text: 'الموضة هي لعب جاد! لا تترددي في مزج الأنماط، وإضافة لمسة من اللون الوردي أو الإكسسوارات غير المتوقعة لإضاءة يومك.', author: '— مستشارة أطياف' }
+};
+document.querySelectorAll('.mood-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.mood-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    const mood = btn.dataset.mood;
+    document.getElementById('oracleText').textContent = oracleWisdom[mood].text;
+    document.getElementById('oracleAuthor').textContent = oracleWisdom[mood].author;
+    const resultBox = document.getElementById('oracleResult');
+    resultBox.classList.remove('show');
+    void resultBox.offsetWidth;
+    resultBox.classList.add('show');
+  });
+});
+
+/* ============ QUIZ ============ */
+const quizQuestions = [
+  {q:'في يوم إجازتك، ماذا تفضّلين أن ترتدي؟', opts:[{t:'قطعة كلاسيكية أنيقة', s:'Classic'}, {t:'شيء مريح وبسيط', s:'Casual'}, {t:'فستان ناعم بتفاصيل رقيقة', s:'Romantic'}, {t:'إطلالة جريئة وعصرية', s:'Modern'}]},
+  {q:'ما الألوان التي تنجذبين إليها أكثر؟', opts:[{t:'العاجي والبيج', s:'Elegant'}, {t:'الألوان الترابية', s:'Classic'}, {t:'الوردي والباستيل', s:'Romantic'}, {t:'الأسود والجريئة', s:'Modern'}]},
+  {q:'اخترتِ إكسسوارًا واحدًا، ماذا يكون؟', opts:[{t:'قطعة تراثية مطرزة', s:'Cultural'}, {t:'ساعة كلاسيكية', s:'Classic'}, {t:'وشاح حريري', s:'Romantic'}, {t:'نظارة عصرية', s:'Modern'}]},
+  {q:'كيف تصفين أسلوبك في كلمة؟', opts:[{t:'أصيل', s:'Cultural'}, {t:'بسيط', s:'Casual'}, {t:'راقٍ', s:'Elegant'}, {t:'جريء', s:'Modern'}]},
+];
+const profiles = {
+  Classic:{title:'Classic — كلاسيكية بامتياز', tips:'تميلين للقطع الخالدة. استثمري في قطع أساسية عالية الجودة كبليزر جيد التفصيل.'},
+  Elegant:{title:'Elegant — أناقة راقية', tips:'الفخامة الهادئة هي أسلوبك. الأقمشة الفاخرة والقصّات النظيفة تُبرز حضورك.'},
+  Casual:{title:'Casual — بساطة عصرية', tips:'الراحة أولوية. اعتمدي القطع المريحة القابلة للتنسيق كالجينز الجيد والقمصان البسيطة.'},
+  Romantic:{title:'Romantic — أنوثة ناعمة', tips:'التفاصيل الرقيقة كالكشكش والألوان الباستيل تعكس روحك. الفساتين الناعمة خيارك.'},
+  Modern:{title:'Modern — جرأة معاصرة', tips:'تحبين كسر القواعد بلمسة عصرية. القصّات الجريئة والألوان القوية تناسب شخصيتك.'},
+  Cultural:{title:'Cultural — عمق تراثي', tips:'تجدين جمالك في الأصالة. القطع المستوحاة من التراث العربي تعبّر عن هويتك بفخر.'},
+};
+let quizIdx = 0;
+const scores = {Modern:0, Classic:0, Casual:0, Romantic:0, Cultural:0};
+const quizBody = document.getElementById('quizBody');
+const quizBar = document.getElementById('quizBar');
+const quizResult = document.getElementById('quizResult');
+
+function renderQuiz(){
+  quizResult.classList.remove('show');
+  quizBody.style.display = 'block';
+  const item = quizQuestions[quizIdx];
+  quizBar.style.width = (quizIdx/quizQuestions.length*100)+'%';
+  quizBody.innerHTML = `<div class="q-text">${item.q}</div><div class="q-opts">${item.opts.map((o,i)=>`<button class="q-opt" data-s="${o.s}">${o.t}</button>`).join('')}</div>`;
+  quizBody.querySelectorAll('.q-opt').forEach(btn => {
+    btn.addEventListener('click', () => {
+      scores[btn.dataset.s]++;
+      quizIdx++;
+      if(quizIdx < quizQuestions.length) renderQuiz();
+      else showResult();
+    });
+  });
+}
+
+function showResult(){
+  quizBar.style.width = '100%';
+  quizBody.style.display = 'none';
+  const top = Object.entries(scores).sort((a,b)=>b[1]-a[1])[0][0];
+  const p = profiles[top] || profiles.Classic;
+  document.getElementById('resultTitle').textContent = p.title;
+  document.getElementById('resultTips').textContent = p.tips;
+  
+  const max = 4; const r = 80; const center = 100;
+  const vals = [scores.Modern/max, scores.Classic/max, scores.Casual/max, scores.Romantic/max, scores.Cultural/max];
+  const angles = [0, 72, 144, 216, 288].map(a => (a - 90) * Math.PI / 180);
+  const points = vals.map((v, i) => {
+    const dist = r * (0.2 + v * 0.8);
+    return `${center + dist * Math.cos(angles[i])},${center + dist * Math.sin(angles[i])}`;
+  }).join(' ');
+  
+  const radarData = document.getElementById('radarData');
+  radarData.setAttribute('points', points);
+  quizResult.classList.add('show');
+  setTimeout(() => { radarData.style.strokeDashoffset = '0'; }, 300);
+  createConfetti();
+}
+
+function createConfetti() {
+  const colors = ['#B4894F', '#C99C93', '#D8BD8D', '#FFD700', '#7C7B4C'];
+  for(let i=0; i<60; i++) {
+    const conf = document.createElement('div');
+    conf.className = 'confetti';
+    conf.style.left = Math.random() * 100 + 'vw';
+    conf.style.top = '-10px';
+    conf.style.background = colors[Math.floor(Math.random() * colors.length)];
+    conf.style.borderRadius = Math.random() > 0.5 ? '50%' : '0';
+    document.body.appendChild(conf);
+    const duration = Math.random() * 2 + 2;
+    conf.animate([
+      { transform: `translateY(0) rotate(0deg)`, opacity: 1 },
+      { transform: `translateY(100vh) rotate(${Math.random()*720}deg)`, opacity: 0 }
+    ], { duration: duration * 1000 });
+    setTimeout(() => conf.remove(), duration * 1000);
+  }
+}
+
+document.getElementById('restartQuiz').addEventListener('click', () => {
+  quizIdx = 0;
+  Object.keys(scores).forEach(k => scores[k] = 0);
+  document.getElementById('radarData').style.strokeDashoffset = '1000';
+  renderQuiz();
+});
+renderQuiz();
+
+/* ============ TESTIMONIALS ============ */
+const testimonials = [
+  { name: 'ليلى أحمد', role: 'مصممة أزياء', text: 'أطياف غيّرت نظرتي للموضة تماماً! الذكاء الاصطناعي ساعدني أكتشف أسلوبين ما كنت أعرفهم عن نفسي. تجربة ساحرة حقاً.', stars: 5 },
+  { name: 'نورة السعيد', role: 'طالبة جامعية', text: 'قسم الدمج الثقافي عبقري! جمعت بين الثوب السوداني والتطريز الفلسطيني وطلعت إطلالة خيالية. فخورات بهويتنا!', stars: 5 },
+  { name: 'ريم خالد', role: 'مدونة موضة', text: 'أفضل موقع عربي للأزياء بامتياز. التصميم فاخر، المحتوى ثري، والتجربة التفاعلية ما لها مثيل. شكراً رنا عماد!', stars: 5 },
+  { name: 'هبة محمود', role: 'مهندسة', text: 'اختبار الأسلوب دقيق جداً! وصفني بـ "كلاسيكية بامتياز" وهذا فعلاً أنا. النصائح كانت عملية ومفيدة.', stars: 5 },
+  { name: 'سلمى يوسف', role: 'رائدة أعمال', text: 'مستشارة الأطياف السحرية أعطتني فكرة إطلالة ملكية لحفل تكريمي، وكل الحاضرات سألوني عن المصمم! ✨', stars: 5 },
+  { name: 'دانا عمر', role: 'فنانة تشكيلية', text: 'الاهتمام بالتفاصيل في هذا الموقع يلامس الفن. كل قسم يحكي قصة، وكل تفاعل يضيف قيمة. إبداع حقيقي.', stars: 5 },
+];
+
+const track = document.getElementById('testimonialsTrack');
+testimonials.forEach(t => {
+  const card = document.createElement('div');
+  card.className = 'testimonial-card';
+  const initials = t.name.split(' ').map(n => n[0]).join('');
+  card.innerHTML = `
+    <div class="testimonial-stars">${'★'.repeat(t.stars)}</div>
+    <p class="testimonial-text">${t.text}</p>
+    <div class="testimonial-author">
+      <div class="author-avatar">${initials}</div>
+      <div class="author-info">
+        <b>${t.name}</b>
+        <small>${t.role}</small>
+      </div>
+    </div>
+  `;
+  track.appendChild(card);
+});
+
+function scrollTestimonials(direction) {
+  const track = document.getElementById('testimonialsTrack');
+  const scrollAmount = 370 * direction;
+  track.scrollBy({ left: scrollAmount, behavior: 'smooth' });
+}
+
+/* ============ SURPRISE ============ */
+function triggerSurprise() {
+  const surprises = [
+    " مبروك! حصلتِ على خصم وهمي بنسبة 20% على استشارتك القادمة!",
+    "✨ نصيحة اليوم: اللون الذهبي يرفع من قيمة أي إطلالة محايدة فوراً.",
+    "👑 هل تعلمين؟ القفطان المغربي يستغرق صنعه يدوياً أكثر من 100 ساعة!",
+    "🌸 مزاجك اليوم يستحق فستاناً وردياً غبارياً مع قهوة هادئة.",
+    "💫 جرّبي الوضع الملكي السري! انقري على شعار أطياف 5 مرات.",
+    "🎨 الدمج بين السودان والمغرب ينتج إطلالة ساحرة. جرّبيها الآن!"
+  ];
+  const randomMsg = surprises[Math.floor(Math.random() * surprises.length)];
+  const box = document.createElement('div');
+  box.style.cssText = `position:fixed; top:50%; left:50%; transform:translate(-50%,-50%); background:var(--ivory); color:var(--ink); padding:30px 40px; border-radius:24px; box-shadow:0 30px 80px rgba(0,0,0,0.3); z-index:10000; text-align:center; font-family:'Markazi Text'; font-size:22px; border:2px solid var(--gold); animation: modalIn 0.5s ease; max-width:90%;`;
+  box.innerHTML = `${randomMsg}<br><button onclick="this.parentElement.remove()" style="margin-top:20px; padding:10px 24px; background:var(--gold); border:none; border-radius:20px; color:var(--ink); font-weight:700; cursor:pointer; font-family:'Tajawal';">شكراً! ✨</button>`;
+  document.body.appendChild(box);
+  createConfetti();
+}
+
+/* ============ THEME SWITCHER & EASTER EGG ============ */
+const themes = {
+  default: { ivory: '#F6F1E8', sand: '#E7D9BE', espresso: '#382B20', ink: '#241B14', gold: '#B4894F', rose: '#C99C93', olive: '#7C7B4C' },
+  marrakech: { ivory: '#FDF5E6', sand: '#E2725B', espresso: '#800020', ink: '#4A0404', gold: '#D4AF37', rose: '#E2725B', olive: '#556B2F' },
+  damascus: { ivory: '#F5F5DC', sand: '#D2B48C', espresso: '#5B2A2A', ink: '#2C1810', gold: '#C5A059', rose: '#A52A2A', olive: '#556B2F' },
+  khartoum: { ivory: '#FAF0E6', sand: '#D2B48C', espresso: '#8B4513', ink: '#3E2723', gold: '#FFD700', rose: '#CD853F', olive: '#6B8E23' }
+};
+
+function setTheme(themeName) {
+  const t = themes[themeName];
+  const root = document.documentElement;
+  Object.keys(t).forEach(key => root.style.setProperty('--' + key, t[key]));
+  document.body.classList.remove('golden-mode');
+}
+
+let logoClicks = 0;
+document.getElementById('brandLogo').addEventListener('click', (e) => {
+  e.preventDefault();
+  logoClicks++;
+  if (logoClicks === 5) {
+    document.body.classList.toggle('golden-mode');
+    const isGolden = document.body.classList.contains('golden-mode');
+    const msg = document.createElement('div');
+    msg.style.cssText = `position:fixed; top:50%; left:50%; transform:translate(-50%,-50%); background:var(--gold); color:var(--ink); padding:24px 48px; border-radius:20px; font-family:'Reem Kufi'; font-size:26px; font-weight:700; z-index:10000; box-shadow:0 20px 60px rgba(0,0,0,0.4); animation: modalIn 0.5s ease; text-align:center;`;
+    msg.innerHTML = isGolden ? '🌟 مرحباً بكِ في الوضع الملكي!<br><small style="font-size:15px; font-weight:400; display:block; margin-top:8px;">الخيط الذهبي يضيء طريقك الآن</small>' : '✨ عاد الموقع لوضعه الطبيعي';
+    document.body.appendChild(msg);
+    setTimeout(() => msg.remove(), 3000);
+    logoClicks = 0;
+  }
+});
+</script>
+</body>
+</html>
